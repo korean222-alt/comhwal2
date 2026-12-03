@@ -21,6 +21,7 @@ html:`<div class="tw"><table><tr><th>키</th><th>기능</th></tr>
 <tr><td><kbd>Win</kbd>+<kbd>,</kbd></td><td>바탕 화면 잠깐 보기</td></tr>
 <tr><td><kbd>Win</kbd>+<kbd>E</kbd></td><td>파일 탐색기</td></tr>
 <tr><td><kbd>Win</kbd>+<kbd>R</kbd></td><td>실행 대화 상자</td></tr>
+<tr><td><kbd>Win</kbd>+<kbd>S</kbd></td><td>검색 창 열기 (S = Search(서치: 찾기)). <kbd>Win</kbd>+<kbd>F</kbd>는 검색이 아니라 <b>피드백 허브</b> 앱</td></tr>
 <tr><td><kbd>Win</kbd>+<kbd>I</kbd></td><td>설정 앱</td></tr>
 <tr><td><kbd>Win</kbd>+<kbd>L</kbd></td><td>PC 잠금 (사용자 전환 화면)</td></tr>
 <tr><td><kbd>Win</kbd>+<kbd>X</kbd></td><td>빠른 링크 메뉴 (장치 관리자, 디스크 관리, 터미널 등)</td></tr>
