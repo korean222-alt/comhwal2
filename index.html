@@ -219,6 +219,21 @@ footer{max-width:720px;margin:auto;padding:8px 16px 30px;font-size:13px;color:va
 .ea{text-decoration:underline dotted var(--acc) 2px;text-underline-offset:3px;cursor:help}
 .hb.g{background:var(--grn);color:#fff;border-color:var(--grn)}.hb.g small{color:#fff}
 .hb.g ruby.er rt,.hb.k ruby.er rt,.hb.r ruby.er rt{color:var(--yel)}
+
+.kw{background:linear-gradient(transparent 55%,rgba(255,229,0,.75) 55%);font-weight:700;border-radius:2px}
+.qcard[data-mode=mock] .kw{background:none;font-weight:inherit}
+.easyb{display:block;width:100%;text-align:left;min-height:42px;margin:6px 0 2px;border:2px dashed var(--acc);border-radius:12px;background:transparent;color:var(--acc);font-weight:700;font-size:14.5px;padding:6px 12px}
+.easy{background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:12px;padding:10px 12px;margin:4px 0 6px;font-size:15px;line-height:1.7}
+.memb{margin-top:10px;border:3px solid #111;background:var(--yel);color:#111;border-radius:12px;padding:8px 12px}
+.memb>b{display:inline-block;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:16px;background:#111;color:var(--yel);padding:0 8px;border-radius:6px;margin-bottom:4px}
+.memb p{margin:0;font-size:15px;line-height:1.7}
+.memb p b{background:#fff;padding:0 3px;border-radius:3px}
+.memb ruby.er rt{color:#b00020}
+.cg{display:inline-grid;grid-template-columns:repeat(2,auto);border:1px solid var(--mut);vertical-align:middle;font-style:normal;margin-left:4px}
+.cg.c3{grid-template-columns:repeat(3,auto)}
+.cg i{font-style:normal;border:1px solid var(--line);padding:2px 10px;min-width:4.5em;text-align:center;font-size:14px;min-height:1.6em}
+.ex .mt{font-family:'Noto Sans KR',sans-serif;white-space:normal}
+.ex:has(table),.ex:has(svg){white-space:normal;font-family:'Noto Sans KR',sans-serif}
 /* v2: 기출 표시 · 영어 읽기 · 한 장씩 · 복습 · 암기 카드 · 글자 크기 */
 main,footer{zoom:var(--z,1)}
 .sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:grid;place-items:end center;padding:16px}
@@ -345,7 +360,7 @@ const ALLQ={};
 const perm=id=>{let h=2166136261;for(let i=0;i<id.length;i++){h^=id.charCodeAt(i);h=Math.imul(h,16777619);}let x=(h>>>0)%2147483646+1;const r=()=>(x=x*16807%2147483647)/2147483647;const p=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]];}return p;};
 LESSONS.forEach(l=>{(l.qs||[]).forEach((q,i)=>{const id=l.id+'-'+i,p=perm(id);ALLQ[id]={id,q:q[0],o:p.map(k=>q[1][k]),a:p.indexOf(q[2]),why:q[3],ex:q[4]||'',lid:l.id,s:l.s,src:'own',hot:hotOf(q[0]+' '+q[1][q[2]]+' '+(q[4]||''),l.s)};});
   l.hots=HOT.filter(h=>h.s===l.s&&h.re.test(l.t+' '+l.secs.map(s=>s.h+' '+strip(s.html)).join(' '))).sort((a,b)=>b.n-a.n);});
-(window.KQ||[]).forEach(k=>{const l=LESSONS.find(x=>x.id===k.lid);if(!l)return;const id='k'+k.set.replace(/[^0-9A-Za-z]/g,'')+'-'+two(k.n),p=perm(id);ALLQ[id]={id,q:k.q,o:p.map(j=>k.o[j]),a:p.indexOf(k.a),why:k.why,ex:k.ex||'',lid:l.id,s:l.s,src:{set:k.set,n:k.n,kind:k.kind||'기출',chg:k.chg||''},hot:hotOf(k.q+' '+k.o[k.a],l.s)};});
+(window.KQ||[]).forEach(k=>{const l=LESSONS.find(x=>x.id===k.lid);if(!l)return;const id='k'+k.set.replace(/[^0-9A-Za-z]/g,'')+'-'+two(k.n),p=perm(id);ALLQ[id]={id,q:k.q,o:p.map(j=>k.o[j]),a:p.indexOf(k.a),why:k.why,ex:k.ex||'',easy:k.easy||'',mem:k.mem||'',lid:l.id,s:l.s,src:{set:k.set,n:k.n,kind:k.kind||'기출',chg:k.chg||''},hot:hotOf(k.q+' '+k.o[k.a],l.s)};});
 LESSONS.forEach(l=>{l.qids=Object.values(ALLQ).filter(q=>q.lid===l.id&&q.src!=='own').map(q=>q.id).sort().concat(l.qs.map((q,i)=>l.id+'-'+i));});
 const ROUNDS=[...new Set(Object.values(ALLQ).filter(q=>q.src!=='own').map(q=>q.src.set))].sort().reverse();
 const roundIds=r=>Object.values(ALLQ).filter(q=>q.src!=='own'&&q.src.set===r).sort((a,b)=>a.src.n-b.src.n).map(q=>q.id);
@@ -384,7 +399,10 @@ function stackTables(root){root.querySelectorAll('.notes .tw table').forEach(t=>
 function after(root){stackTables(root);ann(root);}
 
 /* ---------- quiz & SRS ---------- */
-const qHTML=(q,mode,num)=>`<div class="qcard" data-q="${q.id}" data-mode="${mode||'inst'}"><div class="qtop"><span class="qtag">${num?(String(num).includes('/')?num:num+'번'):(SUBJ[q.s]||'').slice(0,3)}</span>${mode==='mock'?'':srcTag(q)+qb(q)}</div><h4>${q.q}</h4>${q.ex?`<div class="ex">${q.ex}</div>`:''}${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${NUM[i]} ${o}</button>`).join('')}<div class="why" hidden aria-live="polite"></div></div>`;
+const qHTML=(q,mode,num)=>`<div class="qcard" data-q="${q.id}" data-mode="${mode||'inst'}"><div class="qtop"><span class="qtag">${num?(String(num).includes('/')?num:num+'번'):(SUBJ[q.s]||'').slice(0,3)}</span>${mode==='mock'?'':srcTag(q)+qb(q)}</div><h4>${q.q}</h4>${q.ex?`<div class="ex">${q.ex}</div>`:''}${q.easy&&mode!=='mock'?`<button class="easyb" data-act="easy">무슨 뜻이야? (쉽게 풀어보기)</button><div class="easy" hidden>${q.easy}</div>`:''}${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${NUM[i]} ${o}</button>`).join('')}<div class="why" hidden aria-live="polite"></div></div>`;
+function memOf(q){if(q.mem)return q.mem;const l=byId(q.lid);if(!l)return '';const STOP=/^(다음|설명|설명으로|옳지|않은|옳은|것은|것을|대한|관한|하는|있는|있다|없다|된다|한다|이다|에서|으로|기능|사용|경우|때의|때|수|것|및|중|그|이|를|을|의|가|는|은|에|로|와|과|한글|Windows|Excel|엑셀|셀|데이터|표시|선택|가장|적절한|알맞은|무엇|어느)$/;
+ const tok=t=>strip(t).replace(/\(.*?\)/g,' ').split(/[\s,·:=→\/"'.?!\[\]<>]+/).map(w=>w.replace(/(은|는|이|가|을|를|의|에|로|으로|와|과|도|만|에서|하고)$/,'')).filter(w=>w.length>=2&&!STOP.test(w));
+ const aw=tok(q.o[q.a]),qw=tok(q.q);let best='',bs=0;l.keys.forEach(k=>{const t=strip(k);let sc=0;aw.forEach(w=>{if(t.includes(w))sc+=w.length>=3?3:2;});qw.forEach(w=>{if(t.includes(w))sc+=w.length>=3?2:1;});if(sc>bs){bs=sc;best=k;}});return bs>=5?best:'';}
 function sched(id,ok){const now=Date.now();let b=(S.srs[id]||[0])[0];b=ok?Math.min(b+1,5):0;const days=[0,1,3,7,14,30][b];S.srs[id]=[b,ok?now+days*DAY:now];}
 const dueIds=()=>Object.keys(S.srs).filter(id=>ALLQ[id]&&S.srs[id][1]<=Date.now()).sort((a,b)=>S.srs[a][1]-S.srs[b][1]);
 function judge(q,i,card){
@@ -393,6 +411,7 @@ function judge(q,i,card){
   const ok=i===q.a;opts[q.a].classList.add('right');if(!ok&&i>=0)opts[i].classList.add('wrong');
   const w=card.querySelector('.why');w.hidden=false;const l=byId(q.lid);
   w.innerHTML=(ok?'<b class="g">정답!</b> ':'<b class="r">땡! 정답은 '+NUM[q.a]+'</b> ')+q.why+(q.src!=='own'&&q.src.chg?`<small class="chg">바꾼 점: ${q.src.chg}</small>`:'')+(card.dataset.mode!=='inst'&&l?` <a href="#${l.id}" data-go="${l.id}">${two(l.n)}강 강의 다시 보기 →</a>`:'');
+  {const mm=memOf(q);if(mm)w.insertAdjacentHTML('beforeend',`<div class="memb"><b>꼭 외울 것</b><p>${mm}</p></div>`);}
   S.qr[q.id]=ok?1:0;sched(q.id,ok);
   if(ok){S.combo++;S.best=Math.max(S.best,S.combo);const g=100+50*Math.min(S.combo-1,8);S.xp+=g;S.wrong=S.wrong.filter(x=>x!==q.id);ding();burst(opts[q.a]);floatTxt(opts[q.a],'+'+g+' XP');if(S.combo>=2)banner(S.combo+'콤보!');}
   else{S.combo=0;if(!S.wrong.includes(q.id))S.wrong.push(q.id);buzz();card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
@@ -507,7 +526,7 @@ let cur='home',curStep=0;
 const lessonDone=l=>!!S.done[l.id];
 function qStat(l){const ids=l.qids;const ans=ids.filter(id=>id in S.qr).length;const ok=ids.filter(id=>S.qr[id]===1).length;return{n:ids.length,ans,ok};}
 const hotQs=()=>Object.values(ALLQ).filter(q=>q.hot&&q.hot.n>=4);
-const keyItems=()=>{const a=[];LESSONS.forEach(l=>l.keys.forEach((k,i)=>{if(/<b>/.test(k))a.push({id:l.id+'-k'+i,l,k});}));return a;};
+const keyItems=()=>{const a=[];LESSONS.forEach(l=>l.keys.forEach((k,i)=>{if(/<b>/.test(k))a.push({id:l.id+'-k'+i,l,k});}));Object.values(ALLQ).forEach(q=>{if(q.mem&&/<b>/.test(q.mem))a.push({id:'m-'+q.id,l:byId(q.lid),k:q.mem});});return a;};
 function show(html){$('#view').innerHTML=html;after($('#view'));}
 function renderHome(){
   stopAll();$('#player').hidden=true;
@@ -602,6 +621,7 @@ const ACT={
   rate(b){S.rate=RATES[(RATES.indexOf(S.rate)+1)%RATES.length];save();b.textContent=S.rate+'x';if(curAudio)curAudio.playbackRate=S.rate;try{if(T&&ENGN==='claude')T.setRate(Math.min(1.5,Math.max(.7,S.rate)));}catch(e){}},
   reset(){if(!window.__rs){window.__rs=1;toast('정말 초기화할 거면 한 번 더 눌러. XP·진도·복습·오답노트가 다 지워져.');setTimeout(()=>window.__rs=0,4000);return;}S=Object.assign({xp:0,combo:0,best:0,done:{},qr:{},wrong:[],mock:[],srs:{},kz:{}},{mute:S.mute,rate:S.rate,voice:S.voice,eng:S.eng,step:S.step,zoom:S.zoom});save();updHUD(true);renderHome();toast('초기화했어.');},
   stp(b){const d=+b.dataset.d,cards=$$('#lsec > article.card');if(d>0&&curStep>=cards.length-1){go(cur+'/q');return;}setStep(curStep+d);},
+  easy(b){const d=b.nextElementSibling;if(d){d.hidden=!d.hidden;b.textContent=d.hidden?'무슨 뜻이야? (쉽게 풀어보기)':'쉬운 풀이 닫기';if(!d.hidden)ann(d);}},
   rvnext(){RV.i++;rvQ();},
   lqnext(){LQ.i++;lqShow();},
   lqretry(){renderLessonQ(LQ.l,LQ.wrong.slice());},
