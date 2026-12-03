@@ -130,7 +130,7 @@ html:`<div class="tw"><table><tr><th>함수</th><th>기능</th></tr>
 <tr><td>TODAY()</td><td>오늘 날짜</td></tr><tr><td>NOW()</td><td>오늘 날짜 + 현재 시간</td></tr>
 <tr><td>DATE(연, 월, 일)</td><td>날짜 만들기. 월이 13이면 다음 해 1월로 넘어감</td></tr>
 <tr><td>YEAR / MONTH / DAY(날짜)</td><td>연 / 월 / 일 추출</td></tr>
-<tr><td>TIME(시, 분, 초)</td><td>시간 만들기</td></tr>
+<tr><td>TIME(시, 분, 초)</td><td>시간 만들기. 넘치면 자동 올림: TIME(9,75,0) = 10:15</td></tr>
 <tr><td>HOUR / MINUTE / SECOND(시간)</td><td>시 / 분 / 초 추출</td></tr>
 <tr><td><b>DAYS(끝 날짜, 시작 날짜)</b></td><td>두 날짜 사이 일수</td></tr>
 <tr><td><b>EDATE(시작일, 개월 수)</b></td><td>개월 수 전/후의 같은 날(일련번호 → 날짜 서식 필요)</td></tr>
