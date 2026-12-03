@@ -188,8 +188,6 @@ kbd{font-family:ui-monospace,Consolas,monospace;font-size:13px;border:1px solid 
 .hs.bad{border-color:var(--red);border-style:solid;background:color-mix(in srgb,var(--red) 14%,transparent)}
 .hs i{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:3px}
 .note{font-size:13px;color:var(--mut);margin:8px 0 0}
-#vpanel{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:grid;place-items:end center;padding:16px}
-#vpanel[hidden]{display:none}
 .vp-in{width:min(560px,100%);background:var(--bg);border-radius:20px;padding:20px;max-height:90vh;overflow:auto}
 .vp-in label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
 .vp-in input{width:100%;min-height:46px;font-size:16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
@@ -203,24 +201,97 @@ footer{max-width:720px;margin:auto;padding:8px 16px 30px;font-size:13px;color:va
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}
 @media(max-width:480px){.brand{font-size:15px}.xp{font-size:18px}.big3 b{font-size:22px}.grid40{grid-template-columns:repeat(8,minmax(0,1fr))}.lc{grid-template-columns:40px minmax(0,1fr)}.lc em{grid-column:2;justify-self:start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* v2: 기출 표시 · 영어 읽기 · 한 장씩 · 복습 · 암기 카드 · 글자 크기 */
+main,footer{zoom:var(--z,1)}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:grid;place-items:end center;padding:16px}
+.sheet[hidden]{display:none}
+.setrow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.setrow small{display:block;color:var(--mut);font-size:13px;line-height:1.45}
+.setrow.col{display:block}
+.tg{flex:none;width:58px;height:34px;border-radius:99px;background:var(--line);border:0;position:relative}
+.tg::after{content:'';position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.tg.on{background:var(--grn)}.tg.on::after{left:28px}
+ruby.er{ruby-position:over;cursor:help}
+ruby.er rt{font-size:10.5px;line-height:1;font-weight:700;color:var(--red);letter-spacing:0;font-family:'Noto Sans KR',sans-serif}
+html.eng main{line-height:1.85}
+html.eng .wg,html.eng .chips,html.eng .opt{line-height:1.55}
+.stage ruby.er rt,.opt.right ruby.er rt,.opt.wrong ruby.er rt,.hb.r ruby.er rt,.hb.k ruby.er rt,.chips button.on ruby.er rt,.seg button.on ruby.er rt{color:var(--yel)}
+.opt.right ruby.er rt,.opt.wrong ruby.er rt{color:#fff}
+.gb{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;margin:0 0 8px;cursor:pointer;line-height:1.6;white-space:nowrap}
+.gb small{font-size:11.5px;opacity:.9}
+.gb.g3{background:var(--red);color:#fff}.gb.g2{background:#ff8a3d;color:#111}.gb.g1{background:var(--card);color:var(--ink);border:1px solid var(--line)}.gb.gn{background:var(--ink);color:var(--yel)}
+.qtop{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qtop .qtag,.qtop .gb{margin:0}
+.hp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}
+.hp>b{width:100%;font-size:13px}
+.hpc{background:rgba(0,0,0,.28);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.hpc em{font-style:normal;color:var(--yel)}
+.hpc.n{background:var(--yel);color:#111}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.hb{text-align:left;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:14px;min-height:88px}
+.hb b{display:block;font-family:'Black Han Sans',sans-serif;font-size:21px;font-weight:400;line-height:1.2}
+.hb small{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:4px}
+.hb.y{background:var(--yel);color:#111;border-color:#111}.hb.y small{color:#333}
+.hb.r{background:var(--red);color:#fff;border-color:var(--red)}.hb.r small{color:#fff}
+.hb.k{background:var(--ink);color:var(--bg);border-color:var(--ink)}.hb.k small{color:var(--bg);opacity:.8}
+.stage .chips button{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.45);color:#fff;font-family:'Noto Sans KR',sans-serif}
+.stage .chips button.on{background:var(--yel);color:#111;border-color:#111}
+.stepm>article.card{display:none}
+.stepm>article.card.cur{display:block;animation:in .3s both}
+.stepnav{display:none}
+.stepm .stepnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));background:var(--bg);padding:8px 0 6px;z-index:5;border-top:1px solid var(--line)}
+.stepnav .btn{min-height:50px;padding:0 16px}
+#stpi{text-align:center;font-weight:700;font-size:14px;line-height:1.3}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:4px;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:4px;background:var(--line)}
+.dots i.pv{background:var(--acc)}.dots i.on{background:var(--red);width:18px}
+.sumc{border:0;padding:0}
+.tips{margin-top:16px;border:3px dashed var(--red);border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--red) 6%,transparent)}
+.tips h2{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:22px;margin:0 0 6px;color:var(--red)}
+.tips ul{margin:0;padding-left:20px}.tips li{margin:7px 0}
+.tips b{background:var(--yel);color:#111;padding:0 4px;border-radius:3px}
+.fcard{border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:22px 18px;min-height:200px;margin-bottom:18px;font-size:19px;line-height:1.75;background:var(--bg)}
+.fcard small{display:block;color:var(--mut);font-size:13px;margin-bottom:10px}
+.fcard b{background:var(--yel);color:#111;padding:0 4px;border-radius:3px}
+.fcard b.cz{background:var(--ink);color:var(--yel);padding:0 16px}
+.fcard.open{border-color:var(--grn);box-shadow:6px 6px 0 var(--grn)}
+@media(max-width:560px){
+ .tw table.stk,.tw table.stk tbody,.tw table.stk thead,.tw table.stk tr,.tw table.stk td,.tw table.stk th{display:block;width:100%}
+ .tw table.stk tr.hdr{display:none}
+ .tw table.stk tr{border-bottom:2px solid var(--line);padding:4px 0 8px}
+ .tw table.stk tr:last-child{border-bottom:0}
+ .tw table.stk td,.tw table.stk th{border:0;padding:3px 12px;white-space:normal}
+ .tw table.stk td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);font-weight:700;line-height:1.3}
+ .tw table.stk td:first-child,.tw table.stk th:first-child{background:var(--card);padding:6px 12px;font-size:15.5px}
+ .tw table.stk td:first-child::before{display:none}
+ .hb b{font-size:19px}
+ .card{padding:14px}
+}
 </style>
 <script>window.LS=[];function L(o){window.LS.push(o);}</script>
 </head>
 <body>
 <header class="hud">
   <div class="row">
-    <button class="brand" data-go="home">컴활 2급 필기 완전정복</button>
+    <button class="brand" data-go="home">컴활 2급 필기</button>
     <span class="cmb" id="cmb">콤보 0</span>
     <span class="xp"><span id="xp">0</span><small>XP</small></span>
-    <button class="snd" id="snd" data-act="mute">효과음 ON</button>
+    <button class="snd" data-act="sopen">설정</button>
   </div>
 </header>
 <main id="view"><section class="stage"><div class="tag">불러오는 중</div><h1 class="cap">컴활 2급 필기</h1><p class="hook">강의 데이터를 불러오고 있어.</p></section></main>
 <div id="player" hidden><div class="in"><button class="pl" id="plbtn" data-act="playAll">▶ 강의 듣기</button><div class="nm" id="plnm">전체 강의를 처음부터 읽어줘<small id="pleng">음성 확인 중</small></div><button class="sp" id="spbtn" data-act="rate">1x</button><select id="vsel" aria-label="목소리"><option value="Kore">Kore</option><option value="Puck">Puck</option><option value="Aoede">Aoede</option><option value="Charon">Charon</option></select><button class="sp" id="vset" data-act="vset" hidden>음성 설정</button></div></div>
-<div id="vpanel" hidden><div class="vp-in"><h2 class="subh">제미나이 음성 설정</h2><p>Google AI Studio에서 받은 API 키를 넣으면 강의를 제미나이 목소리로 읽어줘. 키는 <b>이 브라우저에만</b> 저장되고 구글 서버로만 보내져. 공용 PC에서는 넣지 마.</p><label for="gkey">API 키</label><input id="gkey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"><label for="gmodel">모델 (비워두면 자동)</label><input id="gmodel" type="text" autocomplete="off" spellcheck="false" placeholder="gemini-3.8-flash-tts"><div class="act2"><button class="btn y" data-act="vsave">저장하고 들어보기</button><button class="btn g" data-act="vdel">키 삭제</button></div><p class="note" id="vmsg"></p><button class="btn g big" data-act="vclose" style="margin-top:8px">닫기</button></div></div>
+<div id="vpanel" class="sheet" hidden><div class="vp-in"><h2 class="subh">제미나이 음성 설정</h2><p>Google AI Studio에서 받은 API 키를 넣으면 강의를 제미나이 목소리로 읽어줘. 키는 <b>이 브라우저에만</b> 저장되고 구글 서버로만 보내져. 공용 PC에서는 넣지 마.</p><label for="gkey">API 키</label><input id="gkey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"><label for="gmodel">모델 (비워두면 자동)</label><input id="gmodel" type="text" autocomplete="off" spellcheck="false" placeholder="gemini-3.8-flash-tts"><div class="act2"><button class="btn y" data-act="vsave">저장하고 들어보기</button><button class="btn g" data-act="vdel">키 삭제</button></div><p class="note" id="vmsg"></p><button class="btn g big" data-act="vclose" style="margin-top:8px">닫기</button></div></div>
+<div id="spanel" class="sheet" hidden><div class="vp-in"><h2 class="subh">보기 설정</h2>
+  <div class="setrow"><div><b>영어 읽기 도우미</b><small>영어 단어 위에 한글 발음을 달아줘. 단어를 누르면 뜻도 나와.</small></div><button class="tg" id="tgEng" data-act="tgEng"></button></div>
+  <div class="setrow"><div><b>한 장씩 넘겨 보기</b><small>강의를 카드 한 장씩 넘겨서 봐. 끄면 한 번에 쭉 스크롤.</small></div><button class="tg" id="tgStep" data-act="tgStep"></button></div>
+  <div class="setrow"><div><b>효과음</b><small>정답·오답 소리</small></div><button class="tg" id="tgSnd" data-act="mute"></button></div>
+  <div class="setrow col"><div><b>글자 크기</b></div><div class="seg" id="zseg" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button data-act="zoom" data-z="1">보통</button><button data-act="zoom" data-z="1.12">크게</button><button data-act="zoom" data-z="1.25">더 크게</button><button data-act="zoom" data-z="1.4">아주 크게</button></div></div>
+  <button class="btn g big" data-act="sclose" style="margin-top:12px">닫기</button></div></div>
 <footer>
-  <p>대한상공회의소 「2027-2029년 컴퓨터활용능력 출제기준」(2027.1.1 시행, Windows 11 · MS Office 2021 기준)의 2급 필기 세세항목을 빠짐없이 따라 만든 강의야. 문제는 전부 출제 경향에 맞춰 새로 만든 예상문제고, AI 기초는 2027년 신설 영역이라 아직 기출이 없어.</p>
-  <p>XP, 진도, 오답노트는 이 브라우저에만 저장돼.</p>
+  <p>대한상공회의소 「2027-2029년 컴퓨터활용능력 출제기준」(2027.1.1 시행, Windows 11 · MS Office 2021 기준)의 2급 필기 세세항목을 빠짐없이 따라 만든 강의야. 문제는 출제 경향에 맞춰 새로 만든 예상문제야.</p>
+  <p><b>기출 별표</b>는 2014~2017년 정기 시험 10회분의 문항 주제를 분석해서, 그 주제가 몇 회차에 나왔는지 표시한 거야. ★★★ = 10회 중 6회 이상, ★★ = 4~5회, ★ = 2~3회. AI 기초와 Windows 11 메뉴는 2027년에 새로 생겨서 기출이 없어.</p>
+  <p>XP, 진도, 복습 일정, 오답노트는 이 브라우저에만 저장돼.</p>
 </footer>
 <script src="data/d1.js"></script>
 <script src="data/d2.js"></script>
@@ -229,30 +300,42 @@ footer{max-width:720px;margin:auto;padding:8px 16px 30px;font-size:13px;color:va
 <script src="data/d5.js"></script>
 <script src="data/d6.js"></script>
 <script src="data/d7.js"></script>
+<script src="data/eng.js"></script>
+<script src="data/hot.js"></script>
+<script src="data/tips.js"></script>
+<script src="data/viz.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 const KEY='ch2-full-v1';
-let S={xp:0,combo:0,best:0,done:{},qr:{},wrong:[],mute:false,rate:1,voice:'Kore',mock:[]};
+let S={xp:0,combo:0,best:0,done:{},qr:{},wrong:[],mute:false,rate:1,voice:'Kore',mock:[],srs:{},kz:{},eng:true,step:null,zoom:1};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d);}catch(e){}
-try{const old=JSON.parse(localStorage.getItem('ch2-ai-v1')||'null');if(old&&old.xp&&!S.migr){S.xp+=old.xp;S.migr=1;}}catch(e){}
+if(S.step===null)S.step=window.innerWidth<760;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=h=>String(h||'').replace(/<[^>]+>/g,' ');
+const DAY=864e5;
 
 const LESSONS=window.LS.slice().sort((a,b)=>a.s-b.s||a.n-b.n);
+const HOT=window.HOT||[];
+function hotOf(text,s){let best=null;for(const h of HOT){if(h.s!==s||!h.re.test(text))continue;if(!best||h.n>best.n)best=h;}return best;}
 const ALLQ={};
 const perm=id=>{let h=2166136261;for(let i=0;i<id.length;i++){h^=id.charCodeAt(i);h=Math.imul(h,16777619);}let x=(h>>>0)%2147483646+1;const r=()=>(x=x*16807%2147483647)/2147483647;const p=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]];}return p;};
-LESSONS.forEach(l=>{(l.qs||[]).forEach((q,i)=>{const id=l.id+'-'+i,p=perm(id);ALLQ[id]={id,q:q[0],o:p.map(k=>q[1][k]),a:p.indexOf(q[2]),why:q[3],ex:q[4]||'',lid:l.id,s:l.s};});});
+LESSONS.forEach(l=>{(l.qs||[]).forEach((q,i)=>{const id=l.id+'-'+i,p=perm(id);ALLQ[id]={id,q:q[0],o:p.map(k=>q[1][k]),a:p.indexOf(q[2]),why:q[3],ex:q[4]||'',lid:l.id,s:l.s,hot:hotOf(q[0]+' '+q[1][q[2]]+' '+(q[4]||''),l.s)};});
+  l.hots=HOT.filter(h=>h.s===l.s&&h.re.test(l.t+' '+l.secs.map(s=>s.h+' '+strip(s.html)).join(' '))).sort((a,b)=>b.n-a.n);});
 const byId=id=>LESSONS.find(l=>l.id===id);
 const SUBJ={1:'1과목 컴퓨터 일반',2:'2과목 스프레드시트 일반'};
 const NUM='①②③④';
 const two=n=>String(n).padStart(2,'0');
+const lv=h=>!h?0:h.nw?-1:h.n>=6?3:h.n>=4?2:h.n>=2?1:0;
+const qb=q=>q.hot&&(q.hot.nw||q.hot.n>=4)?badge(q.hot,true):'';
+const badge=(h,small)=>{const L=lv(h);if(!L)return '';if(L<0)return `<span class="gb gn" data-hot="${esc(h.t)}">2027 신설</span>`;return `<span class="gb g${L}" data-hot="${esc(h.t)}">기출 ${'★'.repeat(L)}${small?'':` <small>10회 중 ${h.n}회</small>`}</span>`;};
 
 /* ---------- effects ---------- */
 let shown=S.xp,anim=0;
-function updHUD(now){const el=$('#xp');cancelAnimationFrame(anim);if(now||RM){shown=S.xp;el.textContent=S.xp.toLocaleString();}else{const from=shown,to=S.xp,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/600);shown=Math.round(from+(to-from)*k);el.textContent=shown.toLocaleString();if(k<1)anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}const c=$('#cmb');c.textContent='콤보 '+S.combo;c.classList.toggle('hot',S.combo>=2);$('#snd').textContent=S.mute?'효과음 OFF':'효과음 ON';}
+function updHUD(now){const el=$('#xp');cancelAnimationFrame(anim);if(now||RM){shown=S.xp;el.textContent=S.xp.toLocaleString();}else{const from=shown,to=S.xp,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/600);shown=Math.round(from+(to-from)*k);el.textContent=shown.toLocaleString();if(k<1)anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}const c=$('#cmb');c.textContent='콤보 '+S.combo;c.classList.toggle('hot',S.combo>=2);}
 let AC=null;
 function tone(seq,type){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;seq.forEach(([f,st,du])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(.15,t0+st+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+st+du);o.connect(g);g.connect(AC.destination);o.start(t0+st);o.stop(t0+st+du+.05);});}catch(e){}}
 const ding=()=>tone([[880,0,.12],[1320,.09,.22]]);
@@ -263,22 +346,35 @@ function floatTxt(el,txt){const r=el.getBoundingClientRect(),f=document.createEl
 function banner(txt){const b=document.createElement('div');b.className='cb';b.textContent=txt;document.body.appendChild(b);setTimeout(()=>b.remove(),1250);}
 let toastT=0;function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el);}el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),3800);}
 
-/* ---------- quiz ---------- */
-const qHTML=(q,mode,num)=>`<div class="qcard" data-q="${q.id}" data-mode="${mode||'inst'}"><span class="qtag">${num?num+'번':(SUBJ[q.s]||'').slice(0,3)}</span><h4>${q.q}</h4>${q.ex?`<div class="ex">${q.ex}</div>`:''}${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${NUM[i]} ${o}</button>`).join('')}<div class="why" hidden aria-live="polite"></div></div>`;
+/* ---------- 영어 읽기 도우미 ---------- */
+const ENG=window.ENG||{};
+const ALPHA={A:'에이',B:'비',C:'씨',D:'디',E:'이',F:'에프',G:'지',H:'에이치',I:'아이',J:'제이',K:'케이',L:'엘',M:'엠',N:'엔',O:'오',P:'피',Q:'큐',R:'알',S:'에스',T:'티',U:'유',V:'브이',W:'더블유',X:'엑스',Y:'와이',Z:'제트'};
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const ERE=new RegExp('(^|[^A-Za-z0-9])('+Object.keys(ENG).sort((a,b)=>b.length-a.length).map(reEsc).join('|')+'|[A-Z][A-Z0-9]{1,7})(?![A-Za-z0-9])','g');
+function readOf(w){if(ENG[w])return ENG[w];if(/^[A-Z]{1,3}\d+$/.test(w))return null;if(/^[A-Z][A-Z0-9]+$/.test(w))return [w.split('').map(c=>ALPHA[c]||c).join(''),''];return null;}
+function ann(root){if(!S.eng||!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!/[A-Za-z]/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;const p=n.parentElement;if(!p||p.closest('rt,ruby,script,style,svg,textarea,input,select,option,.noeng'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+  nodes.forEach(n=>{const t=n.nodeValue;ERE.lastIndex=0;let m,last=0,frag=null;while((m=ERE.exec(t))){const w=m[2],r=readOf(w);if(!r)continue;const st=m.index+m[1].length;frag=frag||document.createDocumentFragment();if(st>last)frag.appendChild(document.createTextNode(t.slice(last,st)));const rb=document.createElement('ruby');rb.className='er';rb.dataset.e=w;rb.dataset.m=r[1]||'';rb.appendChild(document.createTextNode(w));const rt=document.createElement('rt');rt.textContent=r[0];rb.appendChild(rt);frag.appendChild(rb);last=st+w.length;}if(frag){if(last<t.length)frag.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(frag,n);}});}
+function stackTables(root){root.querySelectorAll('.notes .tw table').forEach(t=>{if(t.classList.contains('stk')||t.querySelector('[rowspan],[colspan]'))return;const rows=t.rows;if(rows.length<2)return;const hd=[...rows[0].cells].map(c=>c.textContent.trim());if(hd.length<3)return;t.classList.add('stk');rows[0].classList.add('hdr');for(let i=1;i<rows.length;i++)[...rows[i].cells].forEach((c,j)=>c.setAttribute('data-l',hd[j]||''));});}
+function after(root){stackTables(root);ann(root);}
+
+/* ---------- quiz & SRS ---------- */
+const qHTML=(q,mode,num)=>`<div class="qcard" data-q="${q.id}" data-mode="${mode||'inst'}"><div class="qtop"><span class="qtag">${num?num+'번':(SUBJ[q.s]||'').slice(0,3)}</span>${mode==='mock'?'':qb(q)}</div><h4>${q.q}</h4>${q.ex?`<div class="ex">${q.ex}</div>`:''}${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${NUM[i]} ${o}</button>`).join('')}<div class="why" hidden aria-live="polite"></div></div>`;
+function sched(id,ok){const now=Date.now();let b=(S.srs[id]||[0])[0];b=ok?Math.min(b+1,5):0;const days=[0,1,3,7,14,30][b];S.srs[id]=[b,ok?now+days*DAY:now];}
+const dueIds=()=>Object.keys(S.srs).filter(id=>ALLQ[id]&&S.srs[id][1]<=Date.now()).sort((a,b)=>S.srs[a][1]-S.srs[b][1]);
 function judge(q,i,card){
   if(card.dataset.done)return null;card.dataset.done='1';
   const opts=card.querySelectorAll('.opt');opts.forEach(o=>{o.disabled=true;});
   const ok=i===q.a;opts[q.a].classList.add('right');if(!ok&&i>=0)opts[i].classList.add('wrong');
   const w=card.querySelector('.why');w.hidden=false;const l=byId(q.lid);
-  w.innerHTML=(ok?'<b class="g">정답!</b> ':'<b class="r">땡! 정답은 '+NUM[q.a]+'</b> ')+q.why+(card.dataset.mode==='note'&&l?` <a href="#${l.id}">${two(l.n)}강 복습 →</a>`:'');
-  S.qr[q.id]=ok?1:0;
-  if(ok){S.combo++;S.best=Math.max(S.best,S.combo);const g=100+50*Math.min(S.combo-1,8);S.xp+=g;S.wrong=S.wrong.filter(x=>x!==q.id);ding();burst(opts[q.a]);floatTxt(opts[q.a],'+'+g+' XP');if(S.combo>=2&&S.combo%1===0)banner(S.combo+'콤보!');}
+  w.innerHTML=(ok?'<b class="g">정답!</b> ':'<b class="r">땡! 정답은 '+NUM[q.a]+'</b> ')+q.why+(card.dataset.mode!=='inst'&&l?` <a href="#${l.id}" data-go="${l.id}">${two(l.n)}강 복습 →</a>`:'');
+  S.qr[q.id]=ok?1:0;sched(q.id,ok);
+  if(ok){S.combo++;S.best=Math.max(S.best,S.combo);const g=100+50*Math.min(S.combo-1,8);S.xp+=g;S.wrong=S.wrong.filter(x=>x!==q.id);ding();burst(opts[q.a]);floatTxt(opts[q.a],'+'+g+' XP');if(S.combo>=2)banner(S.combo+'콤보!');}
   else{S.combo=0;if(!S.wrong.includes(q.id))S.wrong.push(q.id);buzz();card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
-  save();updHUD();return ok;
+  ann(w);save();updHUD();return ok;
 }
 
 /* ---------- audio ---------- */
-let ENG='browser',T=null,playing=false,ptoken=0,curAudio=null,queue=[],qi=0;
+let ENGN='browser',T=null,playing=false,ptoken=0,curAudio=null,queue=[],qi=0;
 const RATES=[1,1.15,1.3,1.5,.85];
 const memA=new Map();
 const IN_ART=!!(window.claude&&typeof window.claude.use==='function');
@@ -286,14 +382,13 @@ const MEMK={};
 const LSG=k=>{try{return localStorage.getItem(k)||MEMK[k]||'';}catch(e){return MEMK[k]||'';}};
 const LSS=(k,v)=>{MEMK[k]=v||'';try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}};
 let SERVER=false;
-function engLabel(){const m={gemini:'제미나이 음성 ('+S.voice+')',claude:'Claude 음성',browser:'기기 기본 음성'};const e=$('#pleng');if(e)e.textContent=m[ENG];$('#vsel').hidden=ENG!=='gemini';$('#vset').hidden=IN_ART||SERVER;}
+function engLabel(){const m={gemini:'제미나이 음성 ('+S.voice+')',claude:'Claude 음성',browser:'기기 기본 음성'};const e=$('#pleng');if(e)e.textContent=m[ENGN];$('#vsel').hidden=ENGN!=='gemini';$('#vset').hidden=IN_ART||SERVER;}
 async function detect(){
-  if(!IN_ART){try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);const r=await fetch('api/tts',{signal:ctl.signal});clearTimeout(t);if(r.ok&&(r.headers.get('content-type')||'').includes('json')){const j=await r.json();if(j&&j.ok){SERVER=true;ENG='gemini';engLabel();return;}}}catch(e){}
-    if(LSG('ch2-gkey')){ENG='gemini';engLabel();return;}}
-  if(IN_ART){try{const t=await window.claude.use('tts');if(t){T=t;ENG='claude';try{t.onLine(({id})=>hl(id));t.onState(({state})=>{if(ENG!=='claude')return;const p=state==='speaking'||state==='paused';if(!p&&playing){playing=false;hl(null);setPl();}});}catch(e){}}}catch(e){}}
+  if(!IN_ART){try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);const r=await fetch('api/tts',{signal:ctl.signal});clearTimeout(t);if(r.ok&&(r.headers.get('content-type')||'').includes('json')){const j=await r.json();if(j&&j.ok){SERVER=true;ENGN='gemini';engLabel();return;}}}catch(e){}
+    if(LSG('ch2-gkey')){ENGN='gemini';engLabel();return;}}
+  if(IN_ART){try{const t=await window.claude.use('tts');if(t){T=t;ENGN='claude';try{t.onLine(({id})=>hl(id));t.onState(({state})=>{if(ENGN!=='claude')return;const p=state==='speaking'||state==='paused';if(!p&&playing){playing=false;hl(null);setPl();}});}catch(e){}}}catch(e){}}
   engLabel();
 }
-/* Gemini TTS, 브라우저에서 바로 호출 (키는 localStorage) */
 const GAPI='https://generativelanguage.googleapis.com/v1beta';
 const GSTYLE='에너지 넘치고 또박또박한 한국어 인강 강사 말투, 핵심 단어는 힘주어서, 너무 빠르지 않게';
 function wavWrap(pcm,rate){const b=new ArrayBuffer(44+pcm.length),v=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};w(0,'RIFF');v.setUint32(4,36+pcm.length,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length,true);new Uint8Array(b,44).set(pcm);return b;}
@@ -306,7 +401,7 @@ async function gemDirect(text){
   for(const [f,m] of plan){try{return await f(m);}catch(e){errs.push(m+': '+e.message);if(/^(400|401|403) /.test(e.message)&&/API key|API_KEY|PERMISSION_DENIED/i.test(e.message))break;}}
   throw new Error(errs.join(' / ').slice(0,300));
 }
-function hl(id){$$('.card.now').forEach(x=>x.classList.remove('now'));if(!id)return;const el=document.getElementById(id);if(el){el.classList.add('now');el.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});const it=queue.find(q=>q.id===id);if(it)$('#plnm').firstChild.textContent=it.title;}}
+function hl(id){$$('.card.now').forEach(x=>x.classList.remove('now'));if(!id)return;const k=+String(id).replace('sec-','');if(S.step&&byId(cur)&&!isNaN(k)&&k!==curStep)setStep(k);const el=document.getElementById(id);if(el){el.classList.add('now');if(!S.step)el.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});const it=queue.find(q=>q.id===id);if(it)$('#plnm').firstChild.textContent=it.title;}}
 function setPl(){const b=$('#plbtn');if(b)b.textContent=playing?'■ 멈춤':'▶ 강의 듣기';}
 function stopAll(){ptoken++;playing=false;try{if(curAudio){curAudio.pause();curAudio=null;}}catch(e){}try{if(T)T.stop();}catch(e){}try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}hl(null);setPl();}
 const hkey=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);};
@@ -323,134 +418,51 @@ function unlock(){try{if(!SIL)SIL=URL.createObjectURL(new Blob([wavWrap(new Uint
 function playUrl(url,tok){return new Promise((res,rej)=>{if(tok!==ptoken)return rej('stop');const a=AU;a.onended=()=>res();a.onerror=()=>rej('err');a.src=url;a.defaultPlaybackRate=S.rate;a.playbackRate=S.rate;curAudio=a;a.play().catch(rej);});}
 async function runGemini(tok){
   for(;qi<queue.length;qi++){if(tok!==ptoken)return;const it=queue[qi];hl(it.id);
-    let url;try{url=await gemUrl(it.text);}catch(e){toast('제미나이 음성을 못 받아왔어 ('+e.message+'). 기기 기본 음성으로 바꿀게.');ENG=T?'claude':'browser';engLabel();if(tok===ptoken)return startEngine(tok);return;}
+    let url;try{url=await gemUrl(it.text);}catch(e){toast('제미나이 음성을 못 받아왔어 ('+e.message+'). 기기 기본 음성으로 바꿀게.');ENGN=T?'claude':'browser';engLabel();if(tok===ptoken)return startEngine(tok);return;}
     if(qi+1<queue.length)gemUrl(queue[qi+1].text).catch(()=>{});
     try{await playUrl(url,tok);}catch(e){if(e==='stop'||tok!==ptoken)return;}
   }
   if(tok===ptoken){playing=false;hl(null);setPl();}
 }
-function runClaude(tok){const lines=queue.slice(qi).map(it=>({text:it.text.slice(0,1900),language:'ko',id:it.id,voice:'buttery'}));try{T.setRate(Math.min(1.5,Math.max(.7,S.rate)));}catch(e){}T.speak(lines).then(()=>{if(tok===ptoken){playing=false;hl(null);setPl();}}).catch(err=>{if(err&&err.code==='not_granted'){T=null;ENG='browser';engLabel();}if(tok===ptoken){playing=false;hl(null);setPl();}});}
+function runClaude(tok){const lines=queue.slice(qi).map(it=>({text:it.text.slice(0,1900),language:'ko',id:it.id,voice:'buttery'}));try{T.setRate(Math.min(1.5,Math.max(.7,S.rate)));}catch(e){}T.speak(lines).then(()=>{if(tok===ptoken){playing=false;hl(null);setPl();}}).catch(err=>{if(err&&err.code==='not_granted'){T=null;ENGN='browser';engLabel();}if(tok===ptoken){playing=false;hl(null);setPl();}});}
 function runBrowser(tok){if(!('speechSynthesis' in window)){toast('이 기기에선 음성이 지원되지 않아. 대사를 눈으로 읽어줘!');playing=false;setPl();return;}speechSynthesis.cancel();const items=queue.slice(qi);items.forEach((it,k)=>{const u=new SpeechSynthesisUtterance(it.text);u.lang='ko-KR';u.rate=S.rate;u.onstart=()=>{if(tok===ptoken)hl(it.id);};if(k===items.length-1)u.onend=()=>{if(tok===ptoken){playing=false;hl(null);setPl();}};speechSynthesis.speak(u);});}
-function startEngine(tok){if(ENG==='gemini')return runGemini(tok);if(ENG==='claude'&&T)return runClaude(tok);return runBrowser(tok);}
-function playFrom(i){stopAll();if(!queue.length)return;if(ENG==='gemini')unlock();qi=i;playing=true;setPl();const tok=++ptoken;startEngine(tok);}
+function startEngine(tok){if(ENGN==='gemini')return runGemini(tok);if(ENGN==='claude'&&T)return runClaude(tok);return runBrowser(tok);}
+function playFrom(i){stopAll();if(!queue.length)return;if(ENGN==='gemini')unlock();qi=i;playing=true;setPl();const tok=++ptoken;startEngine(tok);}
 
-/* ---------- widgets ---------- */
-const W={};
-const WI={};
+/* ---------- widgets (기본 + VIZ) ---------- */
+const W={},WI={};
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-
 W.base=()=>`<div class="wg" data-w="base"><div class="wt">실험: 진법 변환기</div><div class="num-in"><input type="number" id="bnum" min="0" max="65535" value="45" inputmode="numeric" aria-label="10진수"><button class="btn g" data-act="bstep" data-d="-1">−1</button><button class="btn g" data-act="bstep" data-d="1">+1</button><button class="btn y" data-act="bstep" data-d="r">랜덤</button></div><div id="bout" class="out" style="margin-top:10px"></div></div>`;
 WI.base=()=>{const inp=$('#bnum');if(!inp)return;const draw=()=>{let n=Math.max(0,Math.min(65535,parseInt(inp.value||'0',10)||0));const b=n.toString(2),pad=b.padStart(Math.ceil(b.length/4)*4,'0'),g4=pad.match(/.{4}/g),p3=b.padStart(Math.ceil(b.length/3)*3,'0').match(/.{3}/g);let steps='';if(n>0&&n<=255){let x=n,rows=[];while(x>0){rows.push(`${x} ÷ 2 = ${Math.floor(x/2)} … <b>${x%2}</b>`);x=Math.floor(x/2);}steps=`<p style="margin:8px 0 2px;font-size:14px;color:var(--mut)">2로 계속 나눈 나머지를 <b>아래에서 위로</b> 읽으면 2진수:</p><div class="mono" style="display:block;white-space:pre-wrap;line-height:1.7">${rows.join('\n')}</div>`;}
 $('#bout').innerHTML=`<div>10진수 <b class="big">${n}</b></div><div style="margin-top:6px">2진수 <span class="bin">${g4.map(x=>`<span>${x}</span>`).join(' ')}</span></div><div style="font-size:14px;color:var(--mut)">16진수는 4자리씩 → <b style="color:var(--ink)">${g4.map(x=>parseInt(x,2).toString(16).toUpperCase()).join('')}</b> · 8진수는 3자리씩(${p3.join(' ')}) → <b style="color:var(--ink)">${n.toString(8)}</b></div>${steps}`;};inp.oninput=draw;draw();};
-
-const FILLS={
- '1':{n:['1','1','1','1','1','1'],c:['1','2','3','4','5','6'],t:'숫자 하나는 그냥 끌면 복사, Ctrl을 누르고 끌면 1씩 증가.'},
- '1, 3':{n:['1','3','5','7','9','11'],c:['1','3','1','3','1','3'],t:'두 셀을 같이 선택해서 끌면 차이(2)만큼 증가. Ctrl을 누르면 두 값을 반복 복사.'},
- '1.5':{n:['1.5','1.5','1.5','1.5','1.5','1.5'],c:['1.5','2.5','3.5','4.5','5.5','6.5'],t:'소수도 숫자 하나면 복사, Ctrl+드래그면 1씩 증가.'},
- '가1':{n:['가1','가2','가3','가4','가5','가6'],c:['가1','가1','가1','가1','가1','가1'],t:'문자+숫자는 끝 숫자가 1씩 증가. Ctrl을 누르면 그대로 복사.'},
- 'A1B2':{n:['A1B2','A1B3','A1B4','A1B5','A1B6','A1B7'],c:['A1B2','A1B2','A1B2','A1B2','A1B2','A1B2'],t:'숫자가 여러 개 섞여 있으면 마지막 숫자만 증가.'},
- '사과':{n:['사과','사과','사과','사과','사과','사과'],c:['사과','사과','사과','사과','사과','사과'],t:'일반 문자는 Ctrl을 누르든 말든 복사.'},
- '2027-01-30':{n:['2027-01-30','2027-01-31','2027-02-01','2027-02-02','2027-02-03','2027-02-04'],c:['2027-01-30','2027-01-30','2027-01-30','2027-01-30','2027-01-30','2027-01-30'],t:'날짜는 1일씩 증가(월이 넘어가도 알아서). Ctrl을 누르면 복사.'},
- '9:00':{n:['9:00','10:00','11:00','12:00','13:00','14:00'],c:['9:00','9:00','9:00','9:00','9:00','9:00'],t:'시간은 1시간씩 증가. Ctrl을 누르면 복사.'},
- '월':{n:['월','화','수','목','금','토'],c:['월','월','월','월','월','월'],t:'사용자 지정 목록(월~일, 1월~12월, 갑을병정…)에 있는 값은 목록 순서대로 채워져.'},
- '1월':{n:['1월','2월','3월','4월','5월','6월'],c:['1월','1월','1월','1월','1월','1월'],t:'"1월"도 목록 순서대로. Ctrl을 누르면 복사.'}
-};
+const FILLS={'1':{n:['1','1','1','1','1','1'],c:['1','2','3','4','5','6'],t:'숫자 하나는 그냥 끌면 복사, Ctrl을 누르고 끌면 1씩 증가.'},'1, 3':{n:['1','3','5','7','9','11'],c:['1','3','1','3','1','3'],t:'두 셀을 같이 선택해서 끌면 차이(2)만큼 증가. Ctrl을 누르면 두 값을 반복 복사.'},'1.5':{n:['1.5','1.5','1.5','1.5','1.5','1.5'],c:['1.5','2.5','3.5','4.5','5.5','6.5'],t:'소수도 숫자 하나면 복사, Ctrl+드래그면 1씩 증가.'},'가1':{n:['가1','가2','가3','가4','가5','가6'],c:['가1','가1','가1','가1','가1','가1'],t:'문자+숫자는 끝 숫자가 1씩 증가. Ctrl을 누르면 그대로 복사.'},'A1B2':{n:['A1B2','A1B3','A1B4','A1B5','A1B6','A1B7'],c:['A1B2','A1B2','A1B2','A1B2','A1B2','A1B2'],t:'숫자가 여러 개 섞여 있으면 마지막 숫자만 증가.'},'사과':{n:['사과','사과','사과','사과','사과','사과'],c:['사과','사과','사과','사과','사과','사과'],t:'일반 문자는 Ctrl을 누르든 말든 복사.'},'2027-01-30':{n:['2027-01-30','2027-01-31','2027-02-01','2027-02-02','2027-02-03','2027-02-04'],c:['2027-01-30','2027-01-30','2027-01-30','2027-01-30','2027-01-30','2027-01-30'],t:'날짜는 1일씩 증가(월이 넘어가도 알아서). Ctrl을 누르면 복사.'},'9:00':{n:['9:00','10:00','11:00','12:00','13:00','14:00'],c:['9:00','9:00','9:00','9:00','9:00','9:00'],t:'시간은 1시간씩 증가. Ctrl을 누르면 복사.'},'월':{n:['월','화','수','목','금','토'],c:['월','월','월','월','월','월'],t:'사용자 지정 목록(월~일, 1월~12월, 갑을병정…)에 있는 값은 목록 순서대로 채워져.'},'1월':{n:['1월','2월','3월','4월','5월','6월'],c:['1월','1월','1월','1월','1월','1월'],t:'"1월"도 목록 순서대로. Ctrl을 누르면 복사.'}};
 W.fill=()=>`<div class="wg" data-w="fill"><div class="wt">실험: 채우기 핸들 끌기</div><div class="chips" id="fch">${Object.keys(FILLS).map((k,i)=>`<button data-act="fill" data-k="${esc(k)}" class="${i?'':'on'}">${esc(k)}</button>`).join('')}</div><div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-act="fillc" data-c="0" class="on">그냥 끌기</button><button data-act="fillc" data-c="1">Ctrl 누르고 끌기</button></div><div class="cells" id="fcells"></div><p class="note" id="fnote"></p></div>`;
-let fillK='1',fillC=0;
-WI.fill=()=>{fillK='1';fillC=0;drawFill();};
+let fillK='1',fillC=0;WI.fill=()=>{fillK='1';fillC=0;drawFill();};
 function drawFill(){const f=FILLS[fillK];if(!$('#fcells'))return;$('#fcells').innerHTML=(fillC?f.c:f.n).map(v=>`<div>${esc(v)}</div>`).join('');$('#fnote').textContent=f.t;}
-
 const REFS=['A1','$A$1','A$1','$A1'];
 W.ref=()=>`<div class="wg" data-w="ref"><div class="wt">실험: C3에 있는 수식을 C3:E5로 복사하면?</div><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="rseg">${REFS.map((r,i)=>`<button data-act="ref" data-r="${i}" class="${i?'':'on'} mono">=${r}</button>`).join('')}</div><button class="btn y" data-act="f4" style="margin-top:8px;width:100%">F4 눌러서 다음 참조로 바꾸기</button><div class="tw" style="margin-top:10px"><table class="mt" id="rtab"></table></div><p class="note" id="rnote"></p></div>`;
-let refI=0;
-WI.ref=()=>{refI=0;drawRef();};
-function drawRef(){const t=$('#rtab');if(!t)return;const r=REFS[refI],colAbs=r.startsWith('$'),rowAbs=/\$\d/.test(r);const cols=['C','D','E'],rows=[3,4,5];let h='<tr><th></th>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';rows.forEach((rw,ri)=>{h+=`<tr><th>${rw}</th>`+cols.map((c,ci)=>{const col=colAbs?'$A':String.fromCharCode(65+ci);const row=rowAbs?'$1':String(1+ri);const txt='='+col+row;return `<td class="${ri===0&&ci===0?'hl':''}">${txt}</td>`;}).join('')+'</tr>';});t.innerHTML=h;$$('#rseg button').forEach((b,i)=>b.classList.toggle('on',i===refI));const notes=['상대 참조: 행도 열도 복사한 방향만큼 따라 움직여.','절대 참조: 어디로 복사해도 A1에 고정.','혼합 참조(행 고정): 열은 움직이고 1행은 고정.','혼합 참조(열 고정): A열은 고정, 행은 움직여.'];$('#rnote').textContent=notes[refI];}
-
+let refI=0;WI.ref=()=>{refI=0;drawRef();};
+function drawRef(){const t=$('#rtab');if(!t)return;const r=REFS[refI],colAbs=r.startsWith('$'),rowAbs=/\$\d/.test(r);const cols=['C','D','E'],rows=[3,4,5];let h='<tr><th></th>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';rows.forEach((rw,ri)=>{h+=`<tr><th>${rw}</th>`+cols.map((c,ci)=>{const col=colAbs?'$A':String.fromCharCode(65+ci);const row=rowAbs?'$1':String(1+ri);return `<td class="${ri===0&&ci===0?'hl':''}">=${col}${row}</td>`;}).join('')+'</tr>';});t.innerHTML=h;$$('#rseg button').forEach((b,i)=>b.classList.toggle('on',i===refI));$('#rnote').textContent=['상대 참조: 행도 열도 복사한 방향만큼 따라 움직여.','절대 참조: 어디로 복사해도 A1에 고정.','혼합 참조(행 고정): 열은 움직이고 1행은 고정.','혼합 참조(열 고정): A열은 고정, 행은 움직여.'][refI];}
 function fnWidget(id,title,table,list){return `<div class="wg" data-w="${id}"><div class="wt">${title}</div><div class="tw"><table class="mt" id="${id}t">${table}</table></div><div class="chips">${list.map((f,i)=>`<button data-act="fn" data-w="${id}" data-i="${i}">${esc(f[0])}</button>`).join('')}</div><div class="out" id="${id}o">위 수식을 눌러봐. 결과와 이유가 나와.</div></div>`;}
-const FN1=[
- ['=SUM(C2:C7)','347','숫자만 더해. 빈 셀과 "결석"(텍스트)은 무시.','C2,C3,C4,C6'],
- ['=AVERAGE(C2:C7)','86.75','숫자 4개 평균: 347 ÷ 4. 빈 셀·텍스트는 개수에서도 빠져.','C2,C3,C4,C6'],
- ['=AVERAGEA(C2:C7)','69.4','텍스트 "결석"을 0으로 쳐서 5개 평균: 347 ÷ 5. 빈 셀은 그래도 제외.','C2,C3,C4,C6,C7'],
- ['=COUNT(C2:C7)','4','숫자가 든 셀만 세.','C2,C3,C4,C6'],
- ['=COUNTA(C2:C7)','5','비어 있지 않은 셀을 세. 텍스트도 포함.','C2,C3,C4,C6,C7'],
- ['=COUNTBLANK(C2:C7)','1','빈 셀만 세.','C5'],
- ['=COUNTIF(C2:C7,">=85")','3','조건 ">=85"를 만족하는 셀 개수: 85, 92, 92.','C2,C3,C6'],
- ['=SUMIF(B2:B7,"영업",C2:C7)','255','B열이 "영업"인 행의 C열만 더해: 85+78+92. 순서는 (조건범위, 조건, 합계범위).','C2,C4,C6'],
- ['=SUMIFS(C2:C7,B2:B7,"영업",C2:C7,">=80")','177','합계 범위가 맨 앞! 영업이면서 80 이상: 85+92.','C2,C6'],
- ['=AVERAGEIF(B2:B7,"기획",C2:C7)','92','기획은 92와 빈 셀. 빈 셀은 무시되니까 평균 92.','C3'],
- ['=MAX(C2:C7)','92','가장 큰 숫자.','C3,C6'],
- ['=LARGE(C2:C7,2)','92','두 번째로 큰 값. 92가 두 개라서 2번째도 92.','C3,C6'],
- ['=SMALL(C2:C7,2)','85','두 번째로 작은 값: 78 다음 85.','C2'],
- ['=MEDIAN(C2:C7)','88.5','78, 85, 92, 92 → 개수가 짝수면 가운데 두 값(85, 92)의 평균.','C2,C3'],
- ['=MODE.SNGL(C2:C7)','92','가장 많이 나온 값(최빈값).','C3,C6'],
- ['=RANK.EQ(C2,$C$2:$C$7)','3','85의 순위. 옵션 생략 = 내림차순(큰 값이 1등). 92가 두 명이라 85는 3등.','C2'],
- ['=RANK.EQ(C4,$C$2:$C$7,1)','1','옵션 1 = 오름차순(작은 값이 1등). 78이 제일 작아서 1등.','C4'],
- ['=ROUND(86.75,1)','86.8','소수 첫째 자리까지 반올림.',''],
- ['=ROUND(1234.5,-2)','1200','자릿수가 음수면 정수 부분에서 반올림: 십의 자리에서 반올림해 백의 자리까지.',''],
- ['=ROUNDUP(86.71,1)','86.8','무조건 올림.',''],
- ['=ROUNDDOWN(86.79,1)','86.7','무조건 내림(버림).',''],
- ['=INT(-3.7)','-4','INT는 "그 수보다 크지 않은 가장 큰 정수". 음수는 더 작은 쪽으로!',''],
- ['=TRUNC(-3.7)','-3','TRUNC는 그냥 소수점 아래를 잘라내.',''],
- ['=MOD(-7,3)','2','나머지의 부호는 나누는 수(3)를 따라가. -7 = 3×(-3) + 2.',''],
- ['=POWER(2,10)','1024','2의 10제곱. 2^10과 같아.',''],
- ['=ABS(-5)','5','절댓값.','']
-];
+const FN1=[['=SUM(C2:C7)','347','숫자만 더해. 빈 셀과 "결석"(텍스트)은 무시.','C2,C3,C4,C6'],['=AVERAGE(C2:C7)','86.75','숫자 4개 평균: 347 ÷ 4. 빈 셀·텍스트는 개수에서도 빠져.','C2,C3,C4,C6'],['=AVERAGEA(C2:C7)','69.4','텍스트 "결석"을 0으로 쳐서 5개 평균: 347 ÷ 5. 빈 셀은 그래도 제외.','C2,C3,C4,C6,C7'],['=COUNT(C2:C7)','4','숫자가 든 셀만 세.','C2,C3,C4,C6'],['=COUNTA(C2:C7)','5','비어 있지 않은 셀을 세. 텍스트도 포함.','C2,C3,C4,C6,C7'],['=COUNTBLANK(C2:C7)','1','빈 셀만 세.','C5'],['=COUNTIF(C2:C7,">=85")','3','조건 ">=85"를 만족하는 셀 개수: 85, 92, 92.','C2,C3,C6'],['=SUMIF(B2:B7,"영업",C2:C7)','255','B열이 "영업"인 행의 C열만 더해: 85+78+92. 순서는 (조건범위, 조건, 합계범위).','C2,C4,C6'],['=SUMIFS(C2:C7,B2:B7,"영업",C2:C7,">=80")','177','합계 범위가 맨 앞! 영업이면서 80 이상: 85+92.','C2,C6'],['=AVERAGEIF(B2:B7,"기획",C2:C7)','92','기획은 92와 빈 셀. 빈 셀은 무시되니까 평균 92.','C3'],['=MAX(C2:C7)','92','가장 큰 숫자.','C3,C6'],['=LARGE(C2:C7,2)','92','두 번째로 큰 값. 92가 두 개라서 2번째도 92.','C3,C6'],['=SMALL(C2:C7,2)','85','두 번째로 작은 값: 78 다음 85.','C2'],['=MEDIAN(C2:C7)','88.5','78, 85, 92, 92 → 개수가 짝수면 가운데 두 값(85, 92)의 평균.','C2,C3'],['=MODE.SNGL(C2:C7)','92','가장 많이 나온 값(최빈값).','C3,C6'],['=RANK.EQ(C2,$C$2:$C$7)','3','85의 순위. 옵션 생략 = 내림차순(큰 값이 1등). 92가 두 명이라 85는 3등.','C2'],['=RANK.EQ(C4,$C$2:$C$7,1)','1','옵션 1 = 오름차순(작은 값이 1등). 78이 제일 작아서 1등.','C4'],['=ROUND(86.75,1)','86.8','소수 첫째 자리까지 반올림.',''],['=ROUND(1234.5,-2)','1200','자릿수가 음수면 정수 부분에서 반올림: 백의 자리까지.',''],['=ROUNDUP(86.71,1)','86.8','무조건 올림.',''],['=ROUNDDOWN(86.79,1)','86.7','무조건 내림(버림).',''],['=INT(-3.7)','-4','INT는 "그 수보다 크지 않은 가장 큰 정수". 음수는 더 작은 쪽으로!',''],['=TRUNC(-3.7)','-3','TRUNC는 그냥 소수점 아래를 잘라내.',''],['=MOD(-7,3)','2','나머지의 부호는 나누는 수(3)를 따라가. -7 = 3×(-3) + 2.',''],['=POWER(2,10)','1024','2의 10제곱.',''],['=ABS(-5)','5','절댓값.','']];
 const T1='<tr><th></th><th>A 이름</th><th>B 부서</th><th>C 점수</th></tr>'+[['김민수','영업','85'],['이지은','기획','92'],['박서준','영업','78'],['최유나','기획',''],['정하늘','영업','92'],['한도윤','인사','결석']].map((r,i)=>`<tr><th>${i+2}</th><td data-c="A${i+2}">${r[0]}</td><td data-c="B${i+2}">${r[1]}</td><td data-c="C${i+2}">${r[2]}</td></tr>`).join('');
-const FN2=[
- ['=LEFT("컴퓨터활용능력",3)','컴퓨터','왼쪽에서 3글자. 한글도 한 글자 = 1.',''],
- ['=MID("컴퓨터활용능력",4,2)','활용','4번째 글자부터 2글자.',''],
- ['=RIGHT("컴퓨터활용능력",2)','능력','오른쪽에서 2글자.',''],
- ['=LEN("Excel 2021")','10','공백도 한 글자로 세.',''],
- ['=FIND("e","Excel")','4','FIND는 대소문자를 구분해. 소문자 e는 4번째.',''],
- ['=SEARCH("e","Excel")','1','SEARCH는 대소문자 구분 안 함 → E가 1번째. 와일드카드(*, ?)도 SEARCH만 가능.',''],
- ['=PROPER("hello world")','Hello World','단어 첫 글자만 대문자.',''],
- ['=TRIM("  컴활   2급 ")','컴활 2급','앞뒤 공백은 다 지우고, 단어 사이 공백은 하나만 남겨.',''],
- ['=DATE(2027,1,31)','2027-01-31','연, 월, 일로 날짜를 만들어.',''],
- ['=EDATE("2027-01-31",1)','2027-02-28','1개월 뒤 같은 날. 2월 31일은 없으니 그 달 마지막 날로.',''],
- ['=EOMONTH("2027-01-15",1)','2027-02-28','1개월 뒤 달의 마지막 날.',''],
- ['=DAYS("2027-03-01","2027-02-01")','28','DAYS(끝 날짜, 시작 날짜) 순서! 2027년 2월은 28일.',''],
- ['=WEEKDAY("2027-01-01")','6','2027-01-01은 금요일. 유형 생략(1)은 일요일=1 … 토요일=7 → 금요일=6.',''],
- ['=WEEKDAY("2027-01-01",2)','5','유형 2는 월요일=1 … 일요일=7 → 금요일=5.',''],
- ['=WORKDAY("2027-01-01",3)','2027-01-06','시작일(금) 다음부터 주말 빼고 3일째: 월(4일)·화(5일)·수(6일).',''],
- ['=IF(C2>=30000,"고가","저가")','저가','C2는 25000이라 조건이 거짓.','C2'],
- ['=IFS(C4>=30000,"A",C4>=20000,"B",TRUE,"C")','A','처음으로 참이 되는 조건의 값. C4=38000.','C4'],
- ['=AND(C2>20000,C3>20000)','FALSE','둘 다 참이어야 TRUE. C3=12000이라 FALSE.','C2,C3'],
- ['=OR(C2>20000,C3>20000)','TRUE','하나만 참이어도 TRUE.','C2,C3'],
- ['=IFERROR(1/0,"오류")','오류','1/0은 #DIV/0! 오류 → 대신 "오류" 표시.',''],
- ['=SWITCH(LEFT(A3,1),"K","키보드류","M","마우스류","기타")','마우스류','A3의 첫 글자 M과 일치하는 값을 찾아 결과 반환. 없으면 마지막 기본값.','A3'],
- ['=VLOOKUP("M-205",A2:C4,3,FALSE)','12000','첫 열(A)에서 M-205를 정확히(FALSE) 찾고 3번째 열 값을 가져와.','A3,C3'],
- ['=INDEX(A2:C4,3,2)','스피커','범위에서 3행 2열에 있는 값.','B4'],
- ['=MATCH("S-310",A2:A4,0)','3','범위 안에서 몇 번째에 있는지(위치) 알려줘. 0 = 정확히 일치.','A4'],
- ['=INDEX(C2:C4,MATCH("K-101",A2:A4,0))','25000','MATCH로 위치(1)를 찾고 INDEX로 그 위치의 가격을 꺼내는 단골 조합.','A2,C2'],
- ['=CHOOSE(2,"금","은","동")','은','첫 인수 번호(2)에 해당하는 값.',''],
- ['=ROWS(A2:C4)','3','범위의 행 개수. COLUMNS면 열 개수(3).',''],
- ['=DSUM(A1:C4,3,E1:E2)','63000','DB 함수: (전체 범위, 필드 번호/이름, 조건 범위). 조건 E1:E2 = 가격 >=20000 → 25000+38000.','C2,C4'],
- ['=DCOUNT(A1:C4,"가격",E1:E2)','2','조건(가격 >=20000)에 맞는 레코드 중 숫자가 든 셀 개수.','C2,C4']
-];
+const FN2=[['=LEFT("컴퓨터활용능력",3)','컴퓨터','왼쪽에서 3글자. 한글도 한 글자 = 1.',''],['=MID("컴퓨터활용능력",4,2)','활용','4번째 글자부터 2글자.',''],['=RIGHT("컴퓨터활용능력",2)','능력','오른쪽에서 2글자.',''],['=LEN("Excel 2021")','10','공백도 한 글자로 세.',''],['=FIND("e","Excel")','4','FIND는 대소문자를 구분해. 소문자 e는 4번째.',''],['=SEARCH("e","Excel")','1','SEARCH는 대소문자 구분 안 함 → E가 1번째.',''],['=PROPER("hello world")','Hello World','단어 첫 글자만 대문자.',''],['=TRIM("  컴활   2급 ")','컴활 2급','앞뒤 공백은 다 지우고, 단어 사이 공백은 하나만.',''],['=DATE(2027,1,31)','2027-01-31','연, 월, 일로 날짜를 만들어.',''],['=EDATE("2027-01-31",1)','2027-02-28','1개월 뒤 같은 날. 2월 31일은 없으니 그 달 마지막 날로.',''],['=EOMONTH("2027-01-15",1)','2027-02-28','1개월 뒤 달의 마지막 날.',''],['=DAYS("2027-03-01","2027-02-01")','28','DAYS(끝 날짜, 시작 날짜) 순서! 2027년 2월은 28일.',''],['=WEEKDAY("2027-01-01")','6','2027-01-01은 금요일. 유형 생략은 일요일=1 … 토요일=7 → 6.',''],['=WEEKDAY("2027-01-01",2)','5','유형 2는 월요일=1 … 일요일=7 → 금요일=5.',''],['=WORKDAY("2027-01-01",3)','2027-01-06','시작일(금) 다음부터 주말 빼고 3일째: 월·화·수.',''],['=IF(C2>=30000,"고가","저가")','저가','C2는 25000이라 조건이 거짓.','C2'],['=IFS(C4>=30000,"A",C4>=20000,"B",TRUE,"C")','A','처음으로 참이 되는 조건의 값. C4=38000.','C4'],['=AND(C2>20000,C3>20000)','FALSE','둘 다 참이어야 TRUE. C3=12000이라 FALSE.','C2,C3'],['=OR(C2>20000,C3>20000)','TRUE','하나만 참이어도 TRUE.','C2,C3'],['=IFERROR(1/0,"오류")','오류','1/0은 #DIV/0! 오류 → 대신 "오류" 표시.',''],['=SWITCH(LEFT(A3,1),"K","키보드류","M","마우스류","기타")','마우스류','A3의 첫 글자 M과 일치하는 결과.','A3'],['=VLOOKUP("M-205",A2:C4,3,FALSE)','12000','첫 열에서 M-205를 정확히 찾고 3번째 열 값.','A3,C3'],['=INDEX(A2:C4,3,2)','스피커','범위에서 3행 2열 값.','B4'],['=MATCH("S-310",A2:A4,0)','3','범위 안에서 몇 번째인지(위치).','A4'],['=INDEX(C2:C4,MATCH("K-101",A2:A4,0))','25000','MATCH로 위치를 찾고 INDEX로 값을 꺼내는 단골 조합.','A2,C2'],['=CHOOSE(2,"금","은","동")','은','번호(2)에 해당하는 값.',''],['=ROWS(A2:C4)','3','범위의 행 개수.',''],['=DSUM(A1:C4,3,E1:E2)','63000','(전체 범위, 필드, 조건 범위). 가격 >=20000 → 25000+38000.','C2,C4'],['=DCOUNT(A1:C4,"가격",E1:E2)','2','조건에 맞는 레코드 중 숫자 셀 개수.','C2,C4']];
 const T2='<tr><th></th><th>A 코드</th><th>B 상품</th><th>C 가격</th><th>E 조건</th></tr><tr><th>1</th><td>코드</td><td>상품</td><td>가격</td><td>가격</td></tr>'+[['K-101','키보드','25000','>=20000'],['M-205','마우스','12000',''],['S-310','스피커','38000','']].map((r,i)=>`<tr><th>${i+2}</th><td data-c="A${i+2}">${r[0]}</td><td data-c="B${i+2}">${r[1]}</td><td data-c="C${i+2}">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
 W.fn1=()=>fnWidget('fn1','실험: 함수 실험실 ① (수학·통계)',T1,FN1);
 W.fn2=()=>fnWidget('fn2','실험: 함수 실험실 ② (문자·날짜·논리·찾기·DB)',T2,FN2);
-
 const FD=[['김민수','영업',85],['이지은','기획',92],['박서준','영업',78],['최유나','기획',64],['정하늘','인사',88]];
-const FC=[
- {n:'AND (같은 행)',g:[['부서','점수'],['영업','>=80']],m:[0],t:'조건을 같은 행에 쓰면 AND: 영업이면서 80점 이상.'},
- {n:'OR (다른 행)',g:[['부서','점수'],['영업',''],['','>=80']],m:[0,1,2,4],t:'조건을 다른 행에 쓰면 OR: 영업이거나 80점 이상.'},
- {n:'같은 필드 범위',g:[['점수','점수'],['>=70','<90']],m:[0,2,4],t:'같은 필드명을 두 번 쓰고 같은 행에 두면 AND: 70 이상 90 미만.'},
- {n:'한 열 OR',g:[['부서'],['영업'],['인사']],m:[0,2,4],t:'한 열에 아래로 쓰면 OR: 영업 또는 인사.'}
-];
-W.filter=()=>`<div class="wg" data-w="filter"><div class="wt">실험: 고급 필터 조건 배치</div><div class="chips">${FC.map((c,i)=>`<button data-act="flt" data-i="${i}" class="${i?'':'on'}">${c.n}</button>`).join('')}</div><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;align-items:start"><div><div class="note" style="margin:0 0 4px">조건 범위</div><div class="tw" style="margin:0"><table class="mt" id="fct"></table></div></div><div><div class="note" style="margin:0 0 4px">원본 데이터 (초록 = 추출)</div><div class="tw" style="margin:0"><table class="mt" id="fdt"></table></div></div></div><p class="note" id="fnt"></p></div>`;
+const FC=[{n:'AND (같은 행)',g:[['부서','점수'],['영업','>=80']],m:[0],t:'조건을 같은 행에 쓰면 AND: 영업이면서 80점 이상.'},{n:'OR (다른 행)',g:[['부서','점수'],['영업',''],['','>=80']],m:[0,1,2,4],t:'조건을 다른 행에 쓰면 OR: 영업이거나 80점 이상.'},{n:'같은 필드 범위',g:[['점수','점수'],['>=70','<90']],m:[0,2,4],t:'같은 필드명을 두 번 쓰고 같은 행에 두면 AND: 70 이상 90 미만.'},{n:'한 열 OR',g:[['부서'],['영업'],['인사']],m:[0,2,4],t:'한 열에 아래로 쓰면 OR: 영업 또는 인사.'}];
+W.filter=()=>`<div class="wg" data-w="filter"><div class="wt">실험: 고급 필터 조건 배치</div><div class="chips" id="fltc">${FC.map((c,i)=>`<button data-act="flt" data-i="${i}" class="${i?'':'on'}">${c.n}</button>`).join('')}</div><div class="two"><div><div class="note" style="margin:0 0 4px">조건 범위</div><div class="tw" style="margin:0"><table class="mt" id="fct"></table></div></div><div><div class="note" style="margin:0 0 4px">원본 (초록 = 추출)</div><div class="tw" style="margin:0"><table class="mt" id="fdt"></table></div></div></div><p class="note" id="fnt"></p></div>`;
 let fltI=0;WI.filter=()=>{fltI=0;drawFlt();};
-function drawFlt(){const c=FC[fltI];if(!$('#fct'))return;$('#fct').innerHTML=c.g.map((r,i)=>`<tr>${r.map(x=>i?`<td>${esc(x)}</td>`:`<th>${esc(x)}</th>`).join('')}</tr>`).join('');$('#fdt').innerHTML='<tr><th>이름</th><th>부서</th><th>점수</th></tr>'+FD.map((r,i)=>`<tr>${r.map(x=>`<td class="${c.m.includes(i)?'hit':'dim'}">${x}</td>`).join('')}</tr>`).join('');$('#fnt').textContent=c.t;$$('[data-w=filter] .chips button').forEach((b,i)=>b.classList.toggle('on',i===fltI));}
-
-/* AI widgets */
+function drawFlt(){const c=FC[fltI];if(!$('#fct'))return;$('#fct').innerHTML=c.g.map((r,i)=>`<tr>${r.map(x=>i?`<td>${esc(x)}</td>`:`<th>${esc(x)}</th>`).join('')}</tr>`).join('');$('#fdt').innerHTML='<tr><th>이름</th><th>부서</th><th>점수</th></tr>'+FD.map((r,i)=>`<tr>${r.map(x=>`<td class="${c.m.includes(i)?'hit':'dim'}">${x}</td>`).join('')}</tr>`).join('');$('#fnt').textContent=c.t;$$('#fltc button').forEach((b,i)=>b.classList.toggle('on',i===fltI));}
 const TLD=[['1950','튜링 테스트 제안','앨런 튜링'],['1956','다트머스 회의, "AI"라는 말 탄생','존 매카시'],['1997','딥블루, 체스 세계 챔피언 격파','IBM'],['2016','알파고, 이세돌 9단에게 승리','구글 딥마인드'],['2022','챗GPT 공개, 생성형 AI 열풍','오픈AI']];
 W.timeline=()=>`<div class="wg"><div class="wt">AI 역사, 시험에 나오는 연도만</div><ol class="tl">${TLD.map((r,i)=>`<li style="--i:${i}"><span class="yr">${r[0]}</span><span><b>${r[1]}</b><small>${r[2]}</small></span></li>`).join('')}</ol></div>`;
 W.circles=()=>{const I=[70,118,166],H=[50,94,138,182],O=[94,138];let w='';I.forEach(a=>H.forEach(b=>{w+=`<line class="w" x1="252" y1="${a}" x2="300" y2="${b}"/>`;}));H.forEach(a=>O.forEach(b=>{w+=`<line class="w" x1="300" y1="${a}" x2="346" y2="${b}"/>`;}));const p=`<path class="pulse" pathLength="100" d="M252 118 L300 94 L346 138" fill="none"/><path class="pulse" pathLength="100" style="animation-delay:.8s" d="M252 70 L300 138 L346 94" fill="none"/>`;const n=(x,ys,f)=>ys.map(y=>`<circle cx="${x}" cy="${y}" r="9" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/>`).join('');
-return `<div class="wg"><div class="wt">그림: 포함관계와 인공신경망</div><svg viewBox="0 0 360 236" role="img" aria-label="AI 안에 머신러닝, 그 안에 딥러닝. 오른쪽은 입력층, 은닉층, 출력층 신경망"><circle cx="110" cy="118" r="106" fill="color-mix(in srgb,var(--acc) 12%,transparent)" stroke="var(--acc)" stroke-width="2"/><circle cx="118" cy="152" r="72" fill="color-mix(in srgb,var(--acc) 24%,transparent)" stroke="var(--acc)" stroke-width="2"/><circle cx="124" cy="186" r="38" fill="var(--acc)"/><text x="110" y="40" text-anchor="middle" font-size="16" font-weight="700">AI 인공지능</text><text x="118" y="108" text-anchor="middle" font-size="15" font-weight="700">머신러닝</text><text x="124" y="192" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--panel)">딥러닝</text><text x="300" y="24" text-anchor="middle" font-size="14" font-weight="700">인공신경망</text>${w}${p}${n(252,I,'var(--yel)')}${n(300,H,'var(--panel)')}${n(346,O,'var(--grn)')}<text x="252" y="224" text-anchor="middle" font-size="13">입력층</text><text x="300" y="224" text-anchor="middle" font-size="13">은닉층</text><text x="355" y="210" text-anchor="end" font-size="13">출력층</text></svg></div>`;};
+return `<div class="wg"><div class="wt">그림: 포함관계와 인공신경망</div><svg viewBox="0 0 360 236" role="img" aria-label="AI 안에 머신러닝, 그 안에 딥러닝. 오른쪽은 신경망"><circle cx="110" cy="118" r="106" fill="color-mix(in srgb,var(--acc) 12%,transparent)" stroke="var(--acc)" stroke-width="2"/><circle cx="118" cy="152" r="72" fill="color-mix(in srgb,var(--acc) 24%,transparent)" stroke="var(--acc)" stroke-width="2"/><circle cx="124" cy="186" r="38" fill="var(--acc)"/><text x="110" y="40" text-anchor="middle" font-size="16" font-weight="700">AI 인공지능</text><text x="118" y="108" text-anchor="middle" font-size="15" font-weight="700">머신러닝</text><text x="124" y="192" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--panel)">딥러닝</text><text x="300" y="24" text-anchor="middle" font-size="14" font-weight="700">인공신경망</text>${w}${p}${n(252,I,'var(--yel)')}${n(300,H,'var(--panel)')}${n(346,O,'var(--grn)')}<text x="252" y="224" text-anchor="middle" font-size="13">입력층</text><text x="300" y="224" text-anchor="middle" font-size="13">은닉층</text><text x="355" y="210" text-anchor="end" font-size="13">출력층</text></svg></div>`;};
 const CEN=[[78,84],[282,84],[180,158]];
 const DOTS=Array.from({length:36},(_,i)=>{const g=i%3,c=CEN[g],a=rnd()*6.283,r=8+rnd()*24;return{g,x0:Math.round(18+rnd()*324),y0:Math.round(18+rnd()*184),x1:Math.round(c[0]+Math.cos(a)*r),y1:Math.round(c[1]+Math.sin(a)*r*.8)};});
 let clOn=false;
-W.cluster=()=>`<div class="wg"><div class="wt">실험: 정답 없이 묶기(비지도학습 · 군집화)</div><svg class="cl" id="cl" viewBox="0 0 360 220" role="img" aria-label="점들이 비슷한 것끼리 세 무리로 모이는 군집화">${DOTS.map((d,i)=>`<circle class="d g${d.g}" r="7" cx="0" cy="0" data-i="${i}" style="transform:translate(${d.x0}px,${d.y0}px)"/>`).join('')}<text class="lb" x="78" y="34" text-anchor="middle">그룹 A</text><text class="lb" x="282" y="34" text-anchor="middle">그룹 B</text><text class="lb" x="180" y="214" text-anchor="middle">그룹 C</text></svg><button class="btn y big" data-act="cluster" id="clbtn" style="margin-top:10px">▶ 비지도학습 돌려보기</button></div>`;
+W.cluster=()=>`<div class="wg"><div class="wt">실험: 정답 없이 묶기(비지도학습 · 군집화)</div><svg class="cl" id="cl" viewBox="0 0 360 220" role="img" aria-label="점들이 세 무리로 모이는 군집화">${DOTS.map((d,i)=>`<circle class="d g${d.g}" r="7" cx="0" cy="0" data-i="${i}" style="transform:translate(${d.x0}px,${d.y0}px)"/>`).join('')}<text class="lb" x="78" y="34" text-anchor="middle">그룹 A</text><text class="lb" x="282" y="34" text-anchor="middle">그룹 B</text><text class="lb" x="180" y="214" text-anchor="middle">그룹 C</text></svg><button class="btn y big" data-act="cluster" style="margin-top:10px">▶ 비지도학습 돌려보기</button></div>`;
 WI.cluster=()=>{clOn=false;};
 const TR=[[30,176],[62,148],[94,158],[126,128],[158,138],[190,108],[222,116],[254,88],[286,96],[318,64]],TE=[[78,153],[174,120],[270,87]];
 let over='M30 176';for(let k=1;k<TR.length;k++){const p=TR[k-1],q=TR[k];over+=` Q${(p[0]+q[0])/2} ${(p[1]+q[1])/2+(k%2?-34:34)} ${q[0]} ${q[1]}`;}
@@ -460,68 +472,111 @@ const PRED=[['할 만하다',44],['어렵다',35],['재밌다',14],['귀찮다',
 W.predict=()=>`<div class="wg"><div class="wt">실험: LLM의 다음 단어 예측</div><p class="sent">컴활 2급 필기는 <span class="blank" id="blank">　</span></p>${PRED.map((r,i)=>`<div class="pr${i?'':' top'}"><b>${r[0]}</b><span><i data-w="${r[1]}"></i></span><em>${r[1]}%</em></div>`).join('')}<button class="btn y big" data-act="predict" style="margin-top:10px">▶ 다음 단어 예측하기</button><p class="note">확률 숫자는 원리를 보여주려는 예시야.</p></div>`;
 const HALLU=[{t:'컴퓨터활용능력은 대한상공회의소에서 시행하는 국가기술자격이에요.',ok:1},{t:'2급 필기는 60문항을 60분 동안 풀어요.',ok:0,fix:'적발! 2급 필기는 40문항, 40분. 60문항 60분은 1급이야.'},{t:'과목당 40점 이상, 평균 60점 이상이면 합격이에요.',ok:1}];
 W.hallu=()=>`<div class="wg"><div class="wt">실험: AI 답변 속 거짓말 찾기</div>${HALLU.map((h,i)=>`<button class="hs" data-act="hallu" data-i="${i}">AI: ${h.t}</button>`).join('')}<p class="note">수상한 문장을 눌러서 검사해 봐.</p></div>`;
+const VZ=window.VIZ||{W:{},I:{},A:{},PLACE:{}};
+Object.assign(W,VZ.W);Object.assign(WI,VZ.I);
+const wlist=(l,k)=>[].concat(l.secs[k].w||[],(VZ.PLACE[l.id]||{})[k]||[]).filter(w=>W[w]);
 
 /* ---------- views ---------- */
-let cur='home';
+let cur='home',curStep=0;
 const lessonDone=l=>!!S.done[l.id];
 function qStat(l){const ids=(l.qs||[]).map((q,i)=>l.id+'-'+i);const ans=ids.filter(id=>id in S.qr).length;const ok=ids.filter(id=>S.qr[id]===1).length;return{n:ids.length,ans,ok};}
+const hotQs=()=>Object.values(ALLQ).filter(q=>q.hot&&q.hot.n>=4);
+const keyItems=()=>{const a=[];LESSONS.forEach(l=>l.keys.forEach((k,i)=>{if(/<b>/.test(k))a.push({id:l.id+'-k'+i,l,k});}));return a;};
+function show(html){$('#view').innerHTML=html;after($('#view'));}
 function renderHome(){
   stopAll();$('#player').hidden=true;
   const tot=LESSONS.length,dn=LESSONS.filter(lessonDone).length,allQ=Object.keys(ALLQ).length,okQ=Object.values(S.qr).filter(v=>v===1).length;
   const next=LESSONS.find(l=>!lessonDone(l))||LESSONS[0];
-  const best=S.mock.length?Math.max(...S.mock.map(m=>m.avg)):null;
-  const card=l=>{const st=qStat(l);return `<button class="lc" data-go="${l.id}"><span class="no">${two(l.n)}</span><span><b>${l.t}</b><small>${l.area}</small></span><em class="${lessonDone(l)?'ok':''}">${lessonDone(l)?'완료 '+st.ok+'/'+st.n:st.ans?st.ans+'/'+st.n+' 풀이':'문제 '+st.n}</em></button>`;};
-  $('#view').innerHTML=`<section class="stage"><div class="tag">2027년 출제기준 · Windows 11 · Office 2021</div><h1 class="cap">컴활 2급 필기, 이것만 보면 된다</h1><p class="hook">20강 + 예상문제 <b>${allQ}개</b> + 40문항 실전 모의고사. 40분, 과목당 40점·평균 60점이면 합격.</p><div class="big3"><div><b>${dn}/${tot}</b><span>강의 완료</span></div><div><b>${okQ}</b><span>맞힌 문제</span></div><div><b>${best===null?'-':best}</b><span>모의고사 최고</span></div></div><div class="pbar"><i style="width:${Math.round(dn/tot*100)}%"></i></div><div class="act2"><button class="btn y big" data-go="${next.id}">${dn?'이어서':'1강부터'} 시작 →</button><button class="btn big" style="background:#111;color:var(--yel)" data-go="mock">실전 모의고사</button></div></section>
-  <section class="sec"><div class="subrow"><h2 class="subh" style="margin:0">${SUBJ[1]}</h2><span>20문항 출제</span></div><div class="home-grid">${LESSONS.filter(l=>l.s===1).map(card).join('')}</div>
-  <div class="subrow"><h2 class="subh" style="margin:0">${SUBJ[2]}</h2><span>20문항 출제</span></div><div class="home-grid">${LESSONS.filter(l=>l.s===2).map(card).join('')}</div>
-  <div class="act2" style="margin-top:22px"><button class="btn g big" data-go="note">오답노트 ${S.wrong.length}</button><button class="btn g big" data-act="reset">진도 초기화</button></div></section>`;
+  const best=S.mock.length?Math.max(...S.mock.map(m=>m.avg)):null;const due=dueIds().length;
+  const card=l=>{const st=qStat(l);const h=l.hots[0];return `<button class="lc" data-go="${l.id}"><span class="no">${two(l.n)}</span><span><b>${l.t}</b><small>${h&&!h.nw?badge(h,true)+' ':''}${l.area.split(' · ')[0]}</small></span><em class="${lessonDone(l)?'ok':''}">${lessonDone(l)?'완료 '+st.ok+'/'+st.n:st.ans?st.ans+'/'+st.n:'문제 '+st.n}</em></button>`;};
+  show(`<section class="stage"><div class="tag">2027년 출제기준 · Windows 11 · Office 2021</div><h1 class="cap">컴활 2급 필기, 이것만 보면 된다</h1><p class="hook">20강 · 예상문제 <b>${allQ}개</b> · 기출 별표 · 40문항 모의고사. 과목당 40점, 평균 60점이면 합격.</p><div class="big3"><div><b>${dn}/${tot}</b><span>강의 완료</span></div><div><b>${okQ}</b><span>맞힌 문제</span></div><div><b>${best===null?'-':best}</b><span>모의고사 최고</span></div></div><div class="pbar"><i style="width:${Math.round(dn/tot*100)}%"></i></div></section>
+  <section class="sec"><div class="hgrid">
+   <button class="hb y" data-go="${next.id}"><b>${dn?'이어서 학습':'1강부터 시작'}</b><small>${two(next.n)}강 ${esc(next.t)}</small></button>
+   <button class="hb ${due?'r':''}" data-go="review"><b>오늘 복습 ${due}</b><small>${due?'틀린 문제·잊을 때 된 문제':'지금은 복습할 게 없어'}</small></button>
+   <button class="hb" data-go="hot"><b>기출 핵심 20</b><small>10회 중 4회 이상 나온 주제만</small></button>
+   <button class="hb" data-go="cards"><b>암기 카드</b><small>빈칸 맞히고 뒤집기</small></button>
+   <button class="hb k" data-go="mock"><b>실전 모의고사</b><small>40문항 · 40분 · 과락 판정</small></button>
+   <button class="hb" data-go="note"><b>오답노트 ${S.wrong.length}</b><small>틀린 문제 모음</small></button>
+  </div>
+  <div class="subrow"><h2 class="subh" style="margin:0">${SUBJ[1]}</h2><span>20문항</span></div><div class="home-grid">${LESSONS.filter(l=>l.s===1).map(card).join('')}</div>
+  <div class="subrow"><h2 class="subh" style="margin:0">${SUBJ[2]}</h2><span>20문항</span></div><div class="home-grid">${LESSONS.filter(l=>l.s===2).map(card).join('')}</div>
+  <div class="act2" style="margin-top:22px"><button class="btn g big" data-act="sopen">보기 설정</button><button class="btn g big" data-act="reset">진도 초기화</button></div></section>`);
 }
+function secCard(l,s,k){return `<article class="card" id="sec-${k}"><div class="sh"><h2>${k+1}. ${s.h}</h2><button class="mini" data-act="playSec" data-i="${k}">▶ 듣기</button></div>${badge(hotOf(s.h,l.s))}${s.say?`<div class="say"><i>쌤</i><p>${s.say}</p></div>`:''}<div class="notes">${s.html||''}</div>${wlist(l,k).map(w=>W[w]()).join('')}</article>`;}
 function renderLesson(l){
-  stopAll();
+  stopAll();curStep=0;
   const i=LESSONS.indexOf(l),pv=LESSONS[i-1],nx=LESSONS[i+1];
-  queue=l.secs.map((s,k)=>({id:'sec-'+k,title:s.h,text:s.h+'. '+(s.say||'').replace(/<[^>]+>/g,'')}));
-  const st=qStat(l);
-  $('#view').innerHTML=`<section class="stage"><div class="tag">${SUBJ[l.s]} · ${two(l.n)}강 · ${l.area}</div><h1 class="cap">${l.t}</h1><p class="hook">${l.hook}</p><nav class="toc">${l.secs.map((s,k)=>`<a href="#${l.id}" data-sec="${k}">${k+1}. ${esc(s.h.length>14?s.h.slice(0,14)+'…':s.h)}</a>`).join('')}<a href="#${l.id}" data-sec="q">실전 문제 ${st.n}</a></nav></section>
-  <section class="sec">${l.secs.map((s,k)=>`<article class="card" id="sec-${k}"><div class="sh"><h2>${k+1}. ${s.h}</h2><button class="mini" data-act="playSec" data-i="${k}">▶ 듣기</button></div>${s.say?`<div class="say"><i>쌤</i><p>${s.say}</p></div>`:''}<div class="notes">${s.html||''}</div>${s.w&&W[s.w]?W[s.w]():''}</article>`).join('')}
-  <div class="keys"><h2>시험 직전 이것만</h2><ul>${l.keys.map(k=>`<li>${k}</li>`).join('')}</ul></div></section>
-  <section class="sec" id="qsec" style="padding-top:4px"><div class="qhead"><h2 class="subh" style="margin:0">실전 문제</h2><span>${st.n}문항 · 맞히면 XP</span></div>${l.qs.map((q,k)=>qHTML(ALLQ[l.id+'-'+k],'inst',k+1)).join('')}
-  <div class="nav2">${pv?`<button class="btn g big" data-go="${pv.id}">← ${two(pv.n)}강</button>`:'<button class="btn g big" data-go="home">← 홈</button>'}${nx?`<button class="btn big" data-go="${nx.id}">${two(nx.n)}강 →</button>`:'<button class="btn big" data-go="mock">모의고사 →</button>'}</div></section>`;
+  queue=l.secs.map((s,k)=>({id:'sec-'+k,title:s.h,text:s.h+'. '+strip(s.say).replace(/\s+/g,' ')}));
+  const st=qStat(l),tips=(window.TIPS||{})[l.id]||[];
+  const hp=l.hots.filter(h=>h.nw||h.n>=2).slice(0,6);
+  show(`<section class="stage"><div class="tag">${SUBJ[l.s]} · ${two(l.n)}강</div><h1 class="cap">${l.t}</h1><p class="hook">${l.hook}</p>${hp.length?`<div class="hp"><b>이 강의 기출 포인트</b>${hp.map(h=>h.nw?`<span class="hpc n">${esc(h.t)}</span>`:`<span class="hpc">${esc(h.t)} <em>${h.n}회</em></span>`).join('')}</div>`:''}<nav class="toc">${l.secs.map((s,k)=>`<a href="#${l.id}" data-sec="${k}">${k+1}. ${esc(s.h.length>12?s.h.slice(0,12)+'…':s.h)}</a>`).join('')}<a href="#${l.id}" data-sec="sum">정리·꿀팁</a><a href="#${l.id}" data-sec="q">문제 ${st.n}</a></nav></section>
+  <section class="sec ${S.step?'stepm':''}" id="lsec">${l.secs.map((s,k)=>secCard(l,s,k)).join('')}
+  <article class="card sumc" id="sec-sum"><div class="keys"><h2>시험 직전 이것만</h2><ul>${l.keys.map(k=>`<li>${k}</li>`).join('')}</ul></div>${tips.length?`<div class="tips"><h2>외우기 꿀팁</h2><ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</article>
+  <div class="stepnav" id="stepnav"><button class="btn g" data-act="stp" data-d="-1">← 이전</button><span id="stpi"></span><button class="btn" data-act="stp" data-d="1">다음 →</button></div></section>
+  <section class="sec" id="qsec" style="padding-top:4px"><div class="qhead"><h2 class="subh" style="margin:0">실전 문제</h2><span>${st.n}문항 · 별표 = 기출 주제</span></div>${l.qs.map((q,k)=>qHTML(ALLQ[l.id+'-'+k],'inst',k+1)).join('')}
+  <div class="nav2">${pv?`<button class="btn g big" data-go="${pv.id}">← ${two(pv.n)}강</button>`:'<button class="btn g big" data-go="home">← 홈</button>'}${nx?`<button class="btn big" data-go="${nx.id}">${two(nx.n)}강 →</button>`:'<button class="btn big" data-go="mock">모의고사 →</button>'}</div></section>`);
   $('#player').hidden=false;$('#plnm').firstChild.textContent=l.t+' 전체 듣기';setPl();engLabel();
-  l.secs.forEach(s=>{if(s.w&&WI[s.w])WI[s.w]();});
+  const seen=new Set();l.secs.forEach((s,k)=>wlist(l,k).forEach(w=>{if(WI[w]&&!seen.has(w)){seen.add(w);try{WI[w]();}catch(e){}}}));
+  ann($('#lsec'));setStep(0,true);
 }
+function setStep(k,noScroll){const l=byId(cur);const n=l?l.secs.length:0;const cards=$$('#lsec > article.card');if(!cards.length)return;curStep=Math.max(0,Math.min(cards.length-1,k));if(!S.step)return;cards.forEach((c,i)=>c.classList.toggle('cur',i===curStep));const si=$('#stpi');if(si)si.innerHTML=`<b>${curStep+1}</b> / ${cards.length}<span class="dots">${cards.map((_,i)=>`<i class="${i===curStep?'on':i<curStep?'pv':''}"></i>`).join('')}</span>`;const nb=$('#stepnav [data-d="1"]');if(nb)nb.textContent=curStep===cards.length-1?'문제 풀기 ↓':curStep===n-1?'정리·꿀팁 →':'다음 →';const pb=$('#stepnav [data-d="-1"]');if(pb)pb.disabled=curStep===0;if(!noScroll)cards[curStep].scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});}
+/* review */
+let RV=null;
+function startReview(ids,title){RV={ids,i:0,ok:0,title};rvQ();}
+function rvQ(){stopAll();$('#player').hidden=true;if(!RV.ids.length){show(`<section class="stage"><div class="tag">복습</div><h1 class="cap">${RV.title}</h1><p class="hook">지금은 복습할 문제가 없어. 강의를 듣고 문제를 풀면 잊어버릴 때쯤 여기로 다시 와.</p></section><section class="sec"><button class="btn big" data-go="home">홈으로</button></section>`);return;}
+  if(RV.i>=RV.ids.length){const p=Math.round(RV.ok/RV.ids.length*100);show(`<section class="stage ctr"><div class="tag">${RV.title} 끝</div><div class="stamp">${p}점</div><p class="hook">${RV.ids.length}문제 중 <b>${RV.ok}개</b> 정답. 맞힌 문제는 1일 → 3일 → 7일 → 14일 → 30일 간격으로 다시 나와.</p></section><section class="sec"><div class="act2"><button class="btn y big" data-go="home">홈으로</button><button class="btn big" data-go="note">오답노트</button></div></section>`);if(p>=70){fanfare();burst($('.stamp'));}return;}
+  const q=ALLQ[RV.ids[RV.i]];show(`<section class="stage"><div class="tag">${RV.title} · ${RV.i+1} / ${RV.ids.length}</div><div class="pbar"><i style="width:${Math.round(RV.i/RV.ids.length*100)}%"></i></div></section><section class="sec">${qHTML(q,'rev',RV.i+1)}<button class="btn big" data-act="rvnext" id="rvn" hidden>다음 문제 →</button></section>`);window.scrollTo(0,0);}
+/* cards */
+let CD=null;
+function startCards(f){const all=keyItems().filter(x=>!f||x.l.s===f);const now=Date.now();const due=all.filter(x=>(S.kz[x.id]||[0,0])[1]<=now);const bx=x=>(S.kz[x.id]||[0,0])[0];const sorted=shuffle(due).sort((a,b)=>bx(a)-bx(b));CD={list:sorted.slice(0,30),i:0,f,open:false};cdShow();}
+function cdShow(){stopAll();$('#player').hidden=true;const it=CD.list[CD.i];
+  if(!it){show(`<section class="stage ctr"><div class="tag">암기 카드</div><h1 class="cap">오늘 카드 끝!</h1><p class="hook">"알아"를 누른 카드는 며칠 뒤에 다시 나와.</p></section><section class="sec"><div class="act2"><button class="btn y big" data-act="cdf" data-f="0">다시 섞기</button><button class="btn big" data-go="home">홈으로</button></div></section>`);return;}
+  const front=it.k.replace(/<b>(.*?)<\/b>/g,'<b class="cz">?</b>');
+  show(`<section class="stage"><div class="tag">암기 카드 · ${CD.i+1} / ${CD.list.length}</div><div class="chips" style="margin-top:8px">${[['0','전체'],['1','1과목'],['2','2과목']].map(([v,t])=>`<button data-act="cdf" data-f="${v}" class="${String(CD.f||0)===v?'on':''}">${t}</button>`).join('')}</div></section><section class="sec"><div class="fcard ${CD.open?'open':''}"><small>${two(it.l.n)}강 · ${esc(it.l.t)}</small><div class="fk">${CD.open?it.k:front}</div></div>${CD.open?`<div class="act2"><button class="btn g big" data-act="cdk" data-ok="0">몰라 (다시)</button><button class="btn y big" data-act="cdk" data-ok="1">알아 →</button></div>`:`<button class="btn big" data-act="cdo">정답 보기</button>`}</section>`);}
 /* mock */
 let M=null,MT=0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-function renderMockIntro(){stopAll();$('#player').hidden=true;clearInterval(MT);M=null;
-  const hist=S.mock.slice(-5).reverse();
-  $('#view').innerHTML=`<section class="stage red"><div class="tag">실전 모드 · 상시 CBT와 같은 구성</div><h1 class="cap">실전 모의고사 40문항</h1><p class="hook">1과목 20 + 2과목 20, <b>40분</b>. 과목당 40점 이상 + 평균 60점 이상이면 합격. 풀 때는 정답을 안 보여주고, 제출하면 채점해.</p><button class="btn y big" data-act="mockStart">시험 시작</button></section><section class="sec"><h2 class="subh">최근 기록</h2>${hist.length?`<div class="tw"><table><tr><th>날짜</th><th>1과목</th><th>2과목</th><th>평균</th><th>결과</th></tr>${hist.map(m=>`<tr><td>${esc(m.d)}</td><td>${m.s1}</td><td>${m.s2}</td><td>${m.avg}</td><td>${m.pass?'합격':'불합격'}</td></tr>`).join('')}</table></div>`:'<p>아직 기록이 없어. 첫 시험을 쳐보자.</p>'}</section>`;}
+function renderMockIntro(){stopAll();$('#player').hidden=true;clearInterval(MT);M=null;const hist=S.mock.slice(-5).reverse();
+  show(`<section class="stage red"><div class="tag">실전 모드 · 상시 CBT와 같은 구성</div><h1 class="cap">실전 모의고사 40문항</h1><p class="hook">1과목 20 + 2과목 20, <b>40분</b>. 과목당 40점 이상 + 평균 60점 이상이면 합격. 풀 때는 정답을 안 보여주고, 제출하면 채점해.</p><button class="btn y big" data-act="mockStart">시험 시작</button></section><section class="sec"><h2 class="subh">최근 기록</h2>${hist.length?`<div class="tw"><table><tr><th>날짜</th><th>1과목</th><th>2과목</th><th>평균</th><th>결과</th></tr>${hist.map(m=>`<tr><td>${esc(m.d)}</td><td>${m.s1}</td><td>${m.s2}</td><td>${m.avg}</td><td>${m.pass?'합격':'불합격'}</td></tr>`).join('')}</table></div>`:'<p>아직 기록이 없어. 첫 시험을 쳐보자.</p>'}</section>`);}
 function mockStart(){const p1=shuffle(Object.values(ALLQ).filter(q=>q.s===1)).slice(0,20),p2=shuffle(Object.values(ALLQ).filter(q=>q.s===2)).slice(0,20);M={qs:p1.concat(p2).map(q=>q.id),ans:{},i:0,end:Date.now()+40*60*1000,done:false};clearInterval(MT);MT=setInterval(mockTick,1000);mockQ();}
 function mockTick(){if(!M||M.done){clearInterval(MT);return;}const left=Math.max(0,M.end-Date.now());const el=$('#mtime');if(el)el.textContent=Math.floor(left/60000)+':'+two(Math.floor(left/1000)%60);const b=$('#mbar');if(b)b.style.width=(left/(40*60*1000)*100)+'%';if(left<=0){toast('시간 종료! 자동으로 제출할게.');mockSubmit();}}
 function mockQ(){const q=ALLQ[M.qs[M.i]];const a=M.ans[q.id];
-  $('#view').innerHTML=`<section class="stage red"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${M.i<20?'1과목':'2과목'} · ${M.i+1} / 40</span><span>남은 시간 <span id="mtime">40:00</span></span></div><div class="tbar"><i id="mbar"></i></div></section><section class="sec">${qHTML(q,'mock',M.i+1)}<div class="nav2"><button class="btn g big" data-act="mprev" ${M.i?'':'disabled'}>← 이전</button>${M.i<39?'<button class="btn big" data-act="mnext">다음 →</button>':'<button class="btn y big" data-act="msub">제출하기</button>'}</div><div class="grid40">${M.qs.map((id,k)=>`<button data-act="mgo" data-i="${k}" class="${id in M.ans?'a':''} ${k===M.i?'c':''}">${k+1}</button>`).join('')}</div><button class="btn g big" data-act="msub">답안 제출 (${Object.keys(M.ans).length}/40 풀이)</button></section>`;
+  show(`<section class="stage red"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${M.i<20?'1과목':'2과목'} · ${M.i+1} / 40</span><span>남은 시간 <span id="mtime">40:00</span></span></div><div class="tbar"><i id="mbar"></i></div></section><section class="sec">${qHTML(q,'mock',M.i+1)}<div class="nav2"><button class="btn g big" data-act="mprev" ${M.i?'':'disabled'}>← 이전</button>${M.i<39?'<button class="btn big" data-act="mnext">다음 →</button>':'<button class="btn y big" data-act="msub">제출하기</button>'}</div><div class="grid40">${M.qs.map((id,k)=>`<button data-act="mgo" data-i="${k}" class="${id in M.ans?'a':''} ${k===M.i?'c':''}">${k+1}</button>`).join('')}</div><button class="btn g big" data-act="msub">답안 제출 (${Object.keys(M.ans).length}/40 풀이)</button></section>`);
   if(a!==undefined){const o=$$('.qcard .opt')[a];if(o)o.classList.add('pick');}mockTick();window.scrollTo(0,0);}
-function mockSubmit(){if(!M||M.done)return;M.done=true;clearInterval(MT);let c1=0,c2=0;M.qs.forEach((id,k)=>{const q=ALLQ[id],ok=M.ans[id]===q.a;if(ok){k<20?c1++:c2++;S.qr[id]=1;S.wrong=S.wrong.filter(x=>x!==id);}else{S.qr[id]=0;if(!S.wrong.includes(id))S.wrong.push(id);}});
+function mockSubmit(){if(!M||M.done)return;M.done=true;clearInterval(MT);let c1=0,c2=0;M.qs.forEach((id,k)=>{const q=ALLQ[id],ok=M.ans[id]===q.a;if(ok){k<20?c1++:c2++;S.qr[id]=1;S.wrong=S.wrong.filter(x=>x!==id);}else{S.qr[id]=0;if(!S.wrong.includes(id))S.wrong.push(id);}sched(id,ok);});
   const s1=c1*5,s2=c2*5,avg=(s1+s2)/2,pass=s1>=40&&s2>=40&&avg>=60;const d=new Date();S.mock.push({d:`${d.getMonth()+1}/${d.getDate()} ${two(d.getHours())}:${two(d.getMinutes())}`,s1,s2,avg,pass});if(S.mock.length>30)S.mock.shift();const bonus=(c1+c2)*30;S.xp+=bonus;save();updHUD();
   const why=!pass?(s1<40||s2<40?`과락! ${s1<40?'1과목':''}${s1<40&&s2<40?'·':''}${s2<40?'2과목':''}이 40점 미만이야.`:'평균이 60점에 못 미쳤어.'):'이 페이스면 실전도 합격이야.';
-  $('#view').innerHTML=`<section class="stage ${pass?'':'red'} ctr"><div class="tag">모의고사 결과</div><div class="stamp">${pass?'합격':'불합격'}</div><div class="score2"><div><b>${s1}</b><span>1과목</span></div><div><b>${s2}</b><span>2과목</span></div><div><b>${avg}</b><span>평균</span></div></div><p class="hook">${why} 보너스 <b>+${bonus} XP</b></p><div class="act2"><button class="btn y big" data-act="mockStart">다시 응시</button><button class="btn big" style="background:#111;color:var(--yel)" data-go="note">오답노트</button></div></section><section class="sec"><h2 class="subh">문항별 채점</h2><div class="grid40">${M.qs.map((id,k)=>`<button data-act="mjump" data-i="${k}" class="${M.ans[id]===ALLQ[id].a?'r':'w'}">${k+1}</button>`).join('')}</div>${M.qs.map((id,k)=>{const q=ALLQ[id],l=byId(q.lid),a=M.ans[id],ok=a===q.a;return `<div class="qcard" id="mr-${k}"><span class="qtag" style="background:${ok?'var(--grn)':'var(--red)'}">${k+1}번 ${ok?'정답':'오답'}</span><h4>${q.q}</h4>${q.ex?`<div class="ex">${q.ex}</div>`:''}${q.o.map((o,i)=>`<button class="opt ${i===q.a?'right':''} ${i===a&&!ok?'wrong':''}" disabled>${NUM[i]} ${o}</button>`).join('')}<div class="why">${a===undefined?'<b class="r">안 풀었음.</b> ':''}${q.why} <a href="#${l.id}">${two(l.n)}강 복습 →</a></div></div>`;}).join('')}</section>`;
+  show(`<section class="stage ${pass?'':'red'} ctr"><div class="tag">모의고사 결과</div><div class="stamp">${pass?'합격':'불합격'}</div><div class="score2"><div><b>${s1}</b><span>1과목</span></div><div><b>${s2}</b><span>2과목</span></div><div><b>${avg}</b><span>평균</span></div></div><p class="hook">${why} 보너스 <b>+${bonus} XP</b></p><div class="act2"><button class="btn y big" data-act="mockStart">다시 응시</button><button class="btn big" style="background:#111;color:var(--yel)" data-go="note">오답노트</button></div></section><section class="sec"><h2 class="subh">문항별 채점</h2><div class="grid40">${M.qs.map((id,k)=>`<button data-act="mjump" data-i="${k}" class="${M.ans[id]===ALLQ[id].a?'r':'w'}">${k+1}</button>`).join('')}</div>${M.qs.map((id,k)=>{const q=ALLQ[id],l=byId(q.lid),a=M.ans[id],ok=a===q.a;return `<div class="qcard" id="mr-${k}"><div class="qtop"><span class="qtag" style="background:${ok?'var(--grn)':'var(--red)'}">${k+1}번 ${ok?'정답':'오답'}</span>${qb(q)}</div><h4>${q.q}</h4>${q.ex?`<div class="ex">${q.ex}</div>`:''}${q.o.map((o,i)=>`<button class="opt ${i===q.a?'right':''} ${i===a&&!ok?'wrong':''}" disabled>${NUM[i]} ${o}</button>`).join('')}<div class="why">${a===undefined?'<b class="r">안 풀었음.</b> ':''}${q.why} <a href="#${l.id}" data-go="${l.id}">${two(l.n)}강 복습 →</a></div></div>`;}).join('')}</section>`);
   if(pass){fanfare();burst($('.stamp'));}else buzz();window.scrollTo(0,0);}
 function renderNote(){stopAll();$('#player').hidden=true;const L2=S.wrong.map(id=>ALLQ[id]).filter(Boolean);
-  $('#view').innerHTML=`<section class="stage"><div class="tag">복습</div><h1 class="cap">오답노트 ${L2.length}개</h1><p class="hook">${L2.length?'틀린 문제만 다시. <b>맞히면 자동으로 빠져.</b>':'틀린 문제가 없어. 모의고사로 증명해 봐.'}</p></section><section class="sec">${L2.length?L2.map(q=>qHTML(q,'note')).join(''):'<button class="btn big" data-go="mock">모의고사 가기 →</button>'}</section>`;}
+  show(`<section class="stage"><div class="tag">복습</div><h1 class="cap">오답노트 ${L2.length}개</h1><p class="hook">${L2.length?'틀린 문제만 다시. <b>맞히면 자동으로 빠져.</b>':'틀린 문제가 없어. 모의고사로 증명해 봐.'}</p></section><section class="sec">${L2.length?L2.map(q=>qHTML(q,'note')).join(''):'<button class="btn big" data-go="mock">모의고사 가기 →</button>'}</section>`);}
 
-function go(v){if(cur==='mock'&&M&&!M.done&&v!=='mock'){if(!window.__leaveOK){window.__leaveOK=1;toast('시험 중이야. 한 번 더 누르면 시험을 그만두고 이동해.');return;}}window.__leaveOK=0;if(v!=='mock'){clearInterval(MT);M=null;}cur=v;const l=byId(v);if(l)renderLesson(l);else if(v==='mock')renderMockIntro();else if(v==='note')renderNote();else{cur='home';renderHome();}window.scrollTo(0,0);try{const h=cur==='home'?'':cur;if(location.hash.slice(1)!==h)history.replaceState(null,'',h?'#'+h:location.pathname+location.search);}catch(e){}}
+const VIEWS=['home','mock','note','review','hot','cards'];
+function go(v){if(cur==='mock'&&M&&!M.done&&v!=='mock'){if(!window.__leaveOK){window.__leaveOK=1;toast('시험 중이야. 한 번 더 누르면 시험을 그만두고 이동해.');return;}}window.__leaveOK=0;if(v!=='mock'){clearInterval(MT);M=null;}cur=v;const l=byId(v);
+  if(l)renderLesson(l);else if(v==='mock')renderMockIntro();else if(v==='note')renderNote();else if(v==='review')startReview(dueIds().slice(0,30),'오늘 복습');else if(v==='hot'){const hq=hotQs();const fresh=hq.filter(q=>S.qr[q.id]!==1);startReview(shuffle(fresh.length>=20?fresh:hq).slice(0,20).map(q=>q.id),'기출 핵심 20');}else if(v==='cards')startCards(0);else{cur='home';renderHome();}
+  window.scrollTo(0,0);try{const h=cur==='home'?'':cur;if(location.hash.slice(1)!==h)history.replaceState(null,'',h?'#'+h:location.pathname+location.search);}catch(e){}}
 
+function applyView(){document.documentElement.style.setProperty('--z',S.zoom||1);document.documentElement.classList.toggle('eng',!!S.eng);$('#tgEng').classList.toggle('on',!!S.eng);$('#tgStep').classList.toggle('on',!!S.step);$('#tgSnd').classList.toggle('on',!S.mute);$$('#zseg button').forEach(b=>b.classList.toggle('on',+b.dataset.z===(S.zoom||1)));}
 const ACT={
-  mute(){S.mute=!S.mute;save();updHUD(true);},
-  playAll(){if(playing){stopAll();return;}playFrom(0);},
+  mute(){S.mute=!S.mute;save();applyView();},
+  sopen(){applyView();$('#spanel').hidden=false;},sclose(){$('#spanel').hidden=true;},
+  tgEng(){S.eng=!S.eng;save();applyView();if(cur==='mock'&&M&&!M.done)mockQ();else if((cur==='review'||cur==='hot')&&RV)rvQ();else if(cur==='cards'&&CD)cdShow();else go(cur);},
+  tgStep(){S.step=!S.step;save();applyView();if(byId(cur))go(cur);},
+  zoom(b){S.zoom=+b.dataset.z;save();applyView();},
+  playAll(){if(playing){stopAll();return;}playFrom(S.step?curStep<(byId(cur)||{secs:[]}).secs.length?curStep:0:0);},
   playSec(b){playFrom(+b.dataset.i);},
-  rate(b){S.rate=RATES[(RATES.indexOf(S.rate)+1)%RATES.length];save();b.textContent=S.rate+'x';if(curAudio)curAudio.playbackRate=S.rate;try{if(T&&ENG==='claude')T.setRate(Math.min(1.5,Math.max(.7,S.rate)));}catch(e){}},
-  reset(){if(!window.__rs){window.__rs=1;toast('정말 초기화할 거면 한 번 더 눌러. XP·진도·오답노트가 다 지워져.');setTimeout(()=>window.__rs=0,4000);return;}S=Object.assign({xp:0,combo:0,best:0,done:{},qr:{},wrong:[],mute:S.mute,rate:S.rate,voice:S.voice,mock:[]});save();updHUD(true);renderHome();toast('초기화했어.');},
+  rate(b){S.rate=RATES[(RATES.indexOf(S.rate)+1)%RATES.length];save();b.textContent=S.rate+'x';if(curAudio)curAudio.playbackRate=S.rate;try{if(T&&ENGN==='claude')T.setRate(Math.min(1.5,Math.max(.7,S.rate)));}catch(e){}},
+  reset(){if(!window.__rs){window.__rs=1;toast('정말 초기화할 거면 한 번 더 눌러. XP·진도·복습·오답노트가 다 지워져.');setTimeout(()=>window.__rs=0,4000);return;}S=Object.assign({xp:0,combo:0,best:0,done:{},qr:{},wrong:[],mock:[],srs:{},kz:{}},{mute:S.mute,rate:S.rate,voice:S.voice,eng:S.eng,step:S.step,zoom:S.zoom});save();updHUD(true);renderHome();toast('초기화했어.');},
+  stp(b){const d=+b.dataset.d,cards=$$('#lsec > article.card');if(d>0&&curStep>=cards.length-1){const q=$('#qsec');if(q)q.scrollIntoView({behavior:RM?'auto':'smooth'});return;}setStep(curStep+d);},
+  rvnext(){RV.i++;rvQ();},
+  cdo(){CD.open=true;cdShow();},
+  cdk(b){const it=CD.list[CD.i],ok=b.dataset.ok==='1';const now=Date.now();let bx=(S.kz[it.id]||[0])[0];bx=ok?Math.min(bx+1,5):0;S.kz[it.id]=[bx,ok?now+[0,1,3,7,14,30][bx]*DAY:now];if(ok){S.xp+=20;updHUD();ding();}else{CD.list.push(it);buzz();}save();CD.i++;CD.open=false;cdShow();},
+  cdf(b){startCards(+b.dataset.f||0);},
   bstep(b){const inp=$('#bnum');let n=parseInt(inp.value||'0',10)||0;if(b.dataset.d==='r')n=Math.floor(Math.random()*256);else n+=+b.dataset.d;inp.value=Math.max(0,Math.min(65535,n));inp.dispatchEvent(new Event('input'));},
   fill(b){fillK=b.dataset.k;$$('#fch button').forEach(x=>x.classList.toggle('on',x===b));drawFill();},
   fillc(b){fillC=+b.dataset.c;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawFill();if(fillC)ding();},
-  ref(b){refI=+b.dataset.r;drawRef();},
-  f4(){refI=[1,2,3,0][refI];drawRef();ding();},
-  fn(b){const id=b.dataset.w,list=id==='fn1'?FN1:FN2,f=list[+b.dataset.i];b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#'+id+'o').innerHTML=`<span class="mono">${esc(f[0])}</span> → <b class="big">${esc(f[1])}</b><br>${esc(f[2])}`;const cs=f[3]?f[3].split(','):[];$$('#'+id+'t td').forEach(td=>td.classList.toggle('hl',cs.includes(td.dataset.c)));ding();},
+  ref(b){refI=+b.dataset.r;drawRef();},f4(){refI=[1,2,3,0][refI];drawRef();ding();},
+  fn(b){const id=b.dataset.w,list=id==='fn1'?FN1:FN2,f=list[+b.dataset.i];b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const o=$('#'+id+'o');o.innerHTML=`<span class="mono">${esc(f[0])}</span> → <b class="big">${esc(f[1])}</b><br>${esc(f[2])}`;ann(o);const cs=f[3]?f[3].split(','):[];$$('#'+id+'t td').forEach(td=>td.classList.toggle('hl',cs.includes(td.dataset.c)));ding();},
   flt(b){fltI=+b.dataset.i;drawFlt();},
   cluster(b){clOn=!clOn;const svg=$('#cl');svg.classList.toggle('on',clOn);svg.querySelectorAll('.d').forEach(c=>{const d=DOTS[+c.dataset.i];c.style.transform=`translate(${clOn?d.x1:d.x0}px,${clOn?d.y1:d.y0}px)`;});b.textContent=clOn?'↺ 다시 섞기':'▶ 비지도학습 돌려보기';if(clOn){ding();setTimeout(()=>banner('정답 없이 3그룹!'),700);}},
   fit(b){const m=FIT[b.dataset.m];const p=$('#fitp');p.setAttribute('d',m.d);p.setAttribute('stroke',m.c);$('#fitcap').textContent=m.t;$$('#seg button').forEach(x=>x.classList.toggle('on',x===b));if(b.dataset.m==='over')buzz();else if(b.dataset.m==='good')ding();},
@@ -533,23 +588,31 @@ const ACT={
   mjump(b){const el=document.getElementById('mr-'+b.dataset.i);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth'});},
   vset(){$('#gkey').value=LSG('ch2-gkey');$('#gmodel').value=LSG('ch2-gmodel');$('#vmsg').textContent=LSG('ch2-gkey')?'키가 저장되어 있어.':'아직 키가 없어.';$('#vpanel').hidden=false;},
   vclose(){$('#vpanel').hidden=true;},
-  async vsave(){const k=$('#gkey').value.trim(),m=$('#gmodel').value.trim();if(!k){$('#vmsg').textContent='키를 입력해줘.';return;}LSS('ch2-gkey',k);LSS('ch2-gmodel',m);memA.clear();$('#vmsg').textContent='테스트 중…';stopAll();unlock();try{const blob=await gemDirect('컴활 2급 필기, 오늘도 합격까지 달려보자!');const a=AU;a.onended=null;a.onerror=null;a.src=URL.createObjectURL(blob);a.playbackRate=S.rate;await a.play();ENG='gemini';engLabel();$('#vmsg').textContent='성공! 이제 강의를 제미나이 목소리로 읽어줘.';ding();}catch(e){$('#vmsg').textContent='실패: '+e.message+' (키가 맞는지, AI Studio에서 결제·사용 한도가 남았는지 확인해줘)';ENG=T?'claude':'browser';engLabel();}},
-  vdel(){LSS('ch2-gkey','');LSS('ch2-gmodel','');$('#gkey').value='';memA.clear();ENG=T?'claude':'browser';engLabel();$('#vmsg').textContent='키를 지웠어.';}
+  async vsave(){const k=$('#gkey').value.trim(),m=$('#gmodel').value.trim();if(!k){$('#vmsg').textContent='키를 입력해줘.';return;}LSS('ch2-gkey',k);LSS('ch2-gmodel',m);memA.clear();$('#vmsg').textContent='테스트 중…';stopAll();unlock();try{const blob=await gemDirect('컴활 2급 필기, 오늘도 합격까지 달려보자!');const a=AU;a.onended=null;a.onerror=null;a.src=URL.createObjectURL(blob);a.playbackRate=S.rate;await a.play();ENGN='gemini';engLabel();$('#vmsg').textContent='성공! 이제 강의를 제미나이 목소리로 읽어줘.';ding();}catch(e){$('#vmsg').textContent='실패: '+e.message+' (키가 맞는지, AI Studio 사용 한도가 남았는지 확인해줘)';ENGN=T?'claude':'browser';engLabel();}},
+  vdel(){LSS('ch2-gkey','');LSS('ch2-gmodel','');$('#gkey').value='';memA.clear();ENGN=T?'claude':'browser';engLabel();$('#vmsg').textContent='키를 지웠어.';}
 };
+Object.assign(ACT,VZ.A);
+window.CH={ding,buzz,banner,toast,burst,ann};
 
 document.addEventListener('click',e=>{
   const o=e.target.closest('.opt');
   if(o&&!o.disabled){const card=o.closest('.qcard'),q=ALLQ[card.dataset.q];if(!q)return;
     if(card.dataset.mode==='mock'){M.ans[q.id]=+o.dataset.i;card.querySelectorAll('.opt').forEach(x=>x.classList.toggle('pick',x===o));tone([[660,0,.06]]);const g=$$('.grid40 button')[M.i];if(g)g.classList.add('a');setTimeout(()=>{if(M&&!M.done&&M.i<39&&M.qs[M.i]===q.id){M.i++;mockQ();}},350);return;}
-    judge(q,+o.dataset.i,card);const l=byId(q.lid);if(l&&cur===l.id){const st=qStat(l);if(st.ans===st.n&&!S.done[l.id]){S.done[l.id]=true;save();setTimeout(()=>{banner(two(l.n)+'강 클리어!');fanfare();},500);}}return;}
-  const sec=e.target.closest('[data-sec]');if(sec){e.preventDefault();const el=document.getElementById(sec.dataset.sec==='q'?'qsec':'sec-'+sec.dataset.sec);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth'});return;}
-  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return;}
-  const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){ACT[a.dataset.act](a,e);}
+    const ok=judge(q,+o.dataset.i,card);if(ok&&card.dataset.mode==='rev')RV.ok++;if(card.dataset.mode==='rev'){const n=$('#rvn');if(n){n.hidden=false;}}
+    const l=byId(q.lid);if(l&&cur===l.id){const st=qStat(l);if(st.ans===st.n&&!S.done[l.id]){S.done[l.id]=true;save();setTimeout(()=>{banner(two(l.n)+'강 클리어!');fanfare();},500);}}return;}
+  const sec=e.target.closest('[data-sec]');if(sec){e.preventDefault();const v=sec.dataset.sec;if(v==='q'){const q=$('#qsec');if(q)q.scrollIntoView({behavior:RM?'auto':'smooth'});return;}const k=v==='sum'?$$('#lsec > article.card').length-1:+v;if(S.step)setStep(k);else{const el=document.getElementById(v==='sum'?'sec-sum':'sec-'+v);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth'});}return;}
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return;}
+  const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){ACT[a.dataset.act](a,e);return;}
+  const hb=e.target.closest('.gb');if(hb){const h=HOT.find(x=>x.t===hb.dataset.hot);if(h)toast(h.nw?`${h.t}: 2027년 출제기준에서 새로 생기거나 바뀐 내용이라 기출이 없어.`:`기출 주제 "${h.t}": ${window.HOT_SRC||''}에서 10회 중 ${h.n}회 나왔어.`);return;}
+  const er=e.target.closest('ruby.er');if(er){const r=readOf(er.dataset.e);toast(`${er.dataset.e} = [${r?r[0]:''}]${er.dataset.m?' · '+er.dataset.m:''}`);return;}
+  if(e.target.classList&&e.target.classList.contains('sheet'))e.target.hidden=true;
 });
 $('#vsel').addEventListener('change',e=>{S.voice=e.target.value;save();engLabel();if(playing){const i=qi;playFrom(i);}});
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur&&(byId(h)||h==='mock'||h==='note'||h===''))go(h||'home');});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur&&(byId(h)||VIEWS.includes(h)||h===''))go(h||'home');});
+let tx=0,ty=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+document.addEventListener('touchend',e=>{if(!S.step||!byId(cur))return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>70&&Math.abs(dy)<40&&e.target.closest('#lsec')&&!e.target.closest('.wg,.tw,input,.toc')){setStep(curStep+(dx<0?1:-1));}},{passive:true});
 
-const boot=()=>{$('#vsel').value=S.voice;$('#spbtn').textContent=S.rate+'x';updHUD(true);const h=location.hash.slice(1);go(byId(h)||h==='mock'||h==='note'?h:'home');detect();};
+const boot=()=>{$('#vsel').value=S.voice;$('#spbtn').textContent=S.rate+'x';applyView();updHUD(true);const h=location.hash.slice(1);go(byId(h)||VIEWS.includes(h)?h:'home');detect();};
 boot();
 }
 </script>
